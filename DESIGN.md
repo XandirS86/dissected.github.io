@@ -127,8 +127,9 @@ rechte Spalte fest 196 px (so viel brauchen drei Kalenderblätter nebeneinander)
 - stand: drei Kalenderblätter in zeitlicher Folge (`ol.blaetter`): Vorgänger erschienen, dieser Stand, nächster
   Messpunkt. Gefüllt heißt vergangen, offen heißt kommt noch. Ab 1100 px nebeneinander, darunter untereinander
 - Zeile über dem Titel ohne Trennpunkte (`p.meta.meta--formen`): zwischen den Angaben ein gelbes Quadrat von 5 px
-- Link in einer Kapitelüberschrift (`.artikel__text h2 a`): `--ocker` (dunkel das Markengelb, hell Ocker), beim Überfahren die
-  Akzentfarbe. Ohne die Regel erbt er die Schriftfarbe und ist nicht als Link zu erkennen
+- Link in einer Kapitelüberschrift, im Vorspann und im Fließtext (`.artikel__text :is(h2,p) a`): `--ocker` (dunkel das
+  Markengelb, hell Ocker), beim Überfahren die Akzentfarbe. Ohne die Regel erbt er die Schriftfarbe und ist nicht als Link
+  zu erkennen
 
 Randnotizen nennen nur die Quelle (Medium, Datum), je Quelle ein Listenpunkt (`ul.feldliste` in `div.marginalie`,
 am Artikel die Klasse `randlisten`). Dazu bleiben nur Originalzitate, die der Text nicht wörtlich hat, Vorbehalte zur
