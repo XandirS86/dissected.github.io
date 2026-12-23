@@ -102,6 +102,15 @@ Drei Grundmuster, die immer funktionieren:
 Dazu im Text als erstes Element die **Hypothese** (ein Satz, `.hypothese`).
 Die Kapitel sind nummeriert, weil eine Analyse eine Reihenfolge hat: Befund → Zerlegung → Bedeutung.
 
+Seit 23.12.2026 stehen die Angaben in allen Artikeln als kurze Listen in zwei unabhängigen Spalten: links konfidenz
+und stand (bei einem Nachtrag davor nachtrag), rechts daten und methode. Ab 1000 px Breite 1 : 2, darunter 2 : 3.
+Markup: `div.analysekopf__daten.analysekopf__daten--spalten` mit zwei `dl.analysekopf__spalte`, die Punkte als
+`ul.feldliste`. Keine Trennpunkte im Fluss, kein Punkt am Ende eines Listenpunkts.
+
+Randnotizen nennen nur die Quelle (Medium, Datum), je Quelle ein Listenpunkt (`ul.feldliste` in `div.marginalie`,
+am Artikel die Klasse `randlisten`). Dazu bleiben nur Originalzitate, die der Text nicht wörtlich hat, Vorbehalte zur
+Quelle und Fundstellen. Die Ziffern laufen in Lesereihenfolge von 1 an.
+
 ---
 
 ## 5. Charts und Tabellen
