@@ -203,7 +203,7 @@ Impressum und Datenschutz als statische Seiten – Pflicht bei regelmäßig reda
 Schalter (`button.modus`, `role="switch"`) rechts in der Kopfzeile jeder Seite. Seit 22.11.2026 mit Beschriftung links der Schiene:
 Sie fragt nach der Laune und bietet den jeweils anderen Modus an (hell: „laune: düster?“, dunkel: „laune: heiter?“, englisch „mood: dark?“ / „mood: bright?“).
 Der Text steht nur in `styles.css` (`.modus::before`, je Sprache über `:lang`), nicht im HTML der Seiten. Die Wahl liegt in `localStorage` (`modus` = `hell`/`dunkel`);
-ohne Wahl gilt `prefers-color-scheme`. Ein Vorab-Skript im `<head>` setzt `data-theme="dark"` vor dem ersten Rendern.
+ohne Wahl gilt seit 23.12.2026 Dunkel für alle Leser (Nutzerentscheidung; vorher `prefers-color-scheme`), Hell nur nach Wahl am Schalter. Ein Vorab-Skript im `<head>` setzt `data-theme="dark"` vor dem ersten Rendern.
 Seit 22.11.2026 gilt eine einzige Regel: Weiß und Schwarz tauschen exakt und überall, ohne Ausnahme für Plakate, Köpfe oder Diagramme
 (Nutzerentscheidung, ersetzt die gedämpfte Schrift `#c4c4c4` auf `#161616` vom 18.10.2026).
 Farbsatz in `styles.css` unter `:root[data-theme="dark"]`: Grund `#111111`, Schrift, Linien und Formen `#ffffff`,
