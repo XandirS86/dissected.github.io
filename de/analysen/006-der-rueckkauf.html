@@ -54,12 +54,13 @@
 /* Komposition B (zwei Kreise mit Verbindung) braucht unter dem Titel Platz */
 .analysekopf__farbe{padding-bottom:110px}
 .analysekopf__farbe .meta{position:relative;z-index:1}
-/* Seit v18 (Wunsch des Autors): Angaben in zwei unabhängigen Spalten, ab 1000 Pixel 1/3 zu 2/3, darunter 2/5 zu 3/5,
-   weil ein Drittel dort unter 110 Pixel fiele; lange Wörter trennen statt überlaufen */
-.analysekopf__daten{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:start}
+/* Seit v18 (Wunsch des Autors): Angaben in zwei unabhängigen Spalten; lange Wörter trennen statt überlaufen.
+   Seit v20 ab 1000 Pixel 2/5 zu 3/5, darunter halb und halb: die Skala braucht links rund 140 Pixel, sonst bricht
+   sie um, und mit dem gekürzten Kopf ist 2/5 zu 3/5 niedriger als 1/3 zu 2/3 (gemessen bei 1440: 340 zu 360). */
+.analysekopf__daten{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 .analysekopf__spalte{margin:0;display:flex;flex-direction:column;gap:20px;min-width:0}
 .analysekopf__daten dd{hyphens:auto;overflow-wrap:break-word}
-@media (min-width:1000px){.analysekopf__daten{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+@media (min-width:1000px){.analysekopf__daten{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
 .entwurf-band{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:500;letter-spacing:.35em;text-transform:lowercase;white-space:nowrap}
 .entwurf-hinweis{display:flex;align-items:center;gap:12px;margin:0;padding:12px 0;border-bottom:1px solid var(--linie);font-size:12px;letter-spacing:.15em;text-transform:lowercase;color:var(--grau)}
 .entwurf-hinweis__zeichen{flex:none;width:12px;height:12px;background:var(--rot)}
@@ -67,6 +68,14 @@
 .feldliste li{position:relative;padding-left:14px}
 .feldliste li+li{margin-top:3px}
 .feldliste li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:currentColor}
+/* Seit v20: Konfidenz als Skala, Name links, drei Quadrate rechts; ein Wort statt Quadraten, wo es keine Stufe ist */
+.skala{margin:0;padding:0;list-style:none}
+.skala li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:8px}
+.skala li+li{margin-top:3px}
+.skala__wert{display:inline-flex;gap:3px;flex:none}
+.skala__wert span{width:8px;height:8px;box-sizing:border-box;border:1.5px solid currentColor}
+.skala__wert span.an{background:currentColor}
+.skala__wort{flex:none;font-weight:400;color:var(--grau)}
 .marginalie .nr{display:block;margin:0 0 2px}
 .marginalie .feldliste li{padding-left:11px}
 .marginalie .feldliste li+li{margin-top:5px}
@@ -104,12 +113,12 @@
   <div class="analysekopf__daten">
     <dl class="analysekopf__spalte">
       <div><dt>nachtrag</dt><dd>zu <a href="001-der-fall-des-infantino.html">№ 01 „Der Fall (des) Infantino“</a> vom 28.08.2026</dd></div>
-      <div><dt>konfidenz</dt><dd class="konfidenz"><ul class="feldliste"><li>Chronologie: hoch</li><li>Stimmenzählung: mittel (Erklärungen, die Wahl ist geheim)</li><li>Leaks: mittel (nur aus Presseberichten bekannt)</li><li>Präzedenzfälle: Lesart, keine Gesetzmäßigkeit</li></ul></dd></div>
-      <div><dt>stand</dt><dd><ul class="feldliste"><li>letzte Änderung: 23.12.2026</li><li>nächster Messpunkt: Zulassung der Kandidaten bis 18.02.2027</li></ul></dd></div>
+      <div><dt>konfidenz</dt><dd class="konfidenz"><ul class="skala"><li><span>Chronologie</span><span class="skala__wert" role="img" aria-label="hoch" title="hoch"><span class="an"></span><span class="an"></span><span class="an"></span></span></li><li><span>Stimmenzählung</span><span class="skala__wert" role="img" aria-label="mittel" title="mittel"><span class="an"></span><span class="an"></span><span></span></span></li><li><span>Leaks</span><span class="skala__wert" role="img" aria-label="mittel" title="mittel"><span class="an"></span><span class="an"></span><span></span></span></li><li><span>Präzedenzfälle</span><span class="skala__wort">Lesart</span></li></ul></dd></div>
+      <div><dt>stand</dt><dd>nächster Messpunkt: 18.02.2027</dd></div>
     </dl>
     <dl class="analysekopf__spalte">
-      <div><dt>daten</dt><dd><ul class="feldliste"><li>FIFA-Mitteilungen vom 15.10., 19.11. und 16.12.2026</li><li>Agenturen: AP, Reuters, AFP, dpa, sid, Keystone-SDA</li><li>Medien: Sportschau, Al Jazeera, ESPN, Telegraph, Guardian, Times, Wall Street Journal, Inside World Football</li><li>Gericht: Beschluss aus Manhattan, 12.11.2026</li><li>Präzedenzfälle: Maxiprozess Palermo 1986/87, Commission Case 1986, IOC 1999, DOJ 2015, IAAF 2020, IBA 2023</li><li>Zeitraum: 28.07. bis 22.12.2026</li></ul></dd></div>
-      <div><dt>methode</dt><dd><ul class="feldliste"><li>Maßstab: die vier Widerlegungsbedingungen aus № 01, Abschnitt 5</li><li>dazu die vorausschauenden Sätze aus den Abschnitten 6 bis 8</li><li>Vergleich: sieben Präzedenzfälle nach vier Merkmalen</li><li>Nachträge vom 18.12. und 23.12.2026 nach demselben Maßstab</li></ul></dd></div>
+      <div><dt>daten</dt><dd><ul class="feldliste"><li>drei FIFA-Mitteilungen, sechs Agenturen, acht Medien</li><li>ein Gerichtsbeschluss (Manhattan, 12.11.2026)</li><li>Zeitraum: 28.07. bis 22.12.2026</li></ul></dd></div>
+      <div><dt>methode</dt><dd><ul class="feldliste"><li>Maßstab: die vier Widerlegungsbedingungen aus № 01</li><li>Vergleich: sieben Präzedenzfälle nach vier Merkmalen</li></ul></dd></div>
     </dl>
   </div>
 </section>

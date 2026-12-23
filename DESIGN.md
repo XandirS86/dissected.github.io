@@ -110,6 +110,11 @@ und stand (bei einem Nachtrag davor nachtrag), rechts daten und methode. Ab 1000
 Markup: `div.analysekopf__daten.analysekopf__daten--spalten` mit zwei `dl.analysekopf__spalte`, die Punkte als
 `ul.feldliste`. Keine Trennpunkte im Fluss, kein Punkt am Ende eines Listenpunkts.
 
+Probe in № 06 (seit 23.12.2026, noch nicht in den anderen Artikeln): Der Kopf ist gekürzt (stand ohne „letzte Änderung“,
+das Datum zeigt die Kopfzeile; daten und methode auf zwei bis drei Punkte), und die Konfidenz steht als Skala:
+je Zeile der Name links und drei Quadrate rechts (hoch, mittel, niedrig), `ul.skala` mit `span.skala__wert`.
+Was keine Stufe ist (Lesart), bleibt ein Wort. Die Spalten dort: ab 1000 px 2 : 3, darunter 1 : 1.
+
 Randnotizen nennen nur die Quelle (Medium, Datum), je Quelle ein Listenpunkt (`ul.feldliste` in `div.marginalie`,
 am Artikel die Klasse `randlisten`). Dazu bleiben nur Originalzitate, die der Text nicht wörtlich hat, Vorbehalte zur
 Quelle und Fundstellen. Die Ziffern laufen in Lesereihenfolge von 1 an.
