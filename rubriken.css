@@ -48,8 +48,11 @@
   .plakat--s3 .komposition { min-height: 62px; }
 }
 
+/* --rubrik-kopf-text (seit 23.12.2026): Der Rubrikname steht auf der Farbfläche. Die Fläche tauscht nicht mit dem Modus,
+   also tauscht auch der Name nicht: weiß auf Blau (7,9 : 1) und Rot (5,0 : 1), #111 auf Gelb (11,2 : 1), hell wie
+   dunkel. Vorher stand hell Weiß auf Gelb (1,7 : 1) und dunkel #111 auf Blau (2,4 : 1) und Rot (3,8 : 1). */
 .rubrik--sport        { --rubrik: var(--blau); --rubrik-form: var(--gelb); --rubrik-kopf-text: #fff; --rubrik-akzent: var(--blau); }
-.rubrik--gesellschaft { --rubrik: var(--gelb); --rubrik-form: var(--rot);  --rubrik-kopf-text: #fff; --rubrik-akzent: var(--gelb); }   /* Nummern im Markengelb, Entscheidung des Autors 14.11.2026 */
+.rubrik--gesellschaft { --rubrik: var(--gelb); --rubrik-form: var(--rot);  --rubrik-kopf-text: #111; --rubrik-akzent: var(--gelb); }   /* Nummern im Markengelb, Entscheidung des Autors 14.11.2026 */
 .rubrik--welt         { --rubrik: var(--rot);  --rubrik-form: var(--blau); --rubrik-kopf-text: #fff; --rubrik-akzent: var(--rot); }
 
 /* --- Startseite: dreispaltige Rubrikleiste --- */
@@ -145,8 +148,8 @@ h2.rubrik-archiv__titel { margin: 0; }
 h1.archiv-zaehler { font-weight: 400; }
 
 /* ---- Dunkelmodus (Mockup 18.10.2026) ---- */
-/* seit 22.11.2026 eine Regel: Weiß und Schwarz tauschen überall, auch in den Rubrikköpfen */
-[data-theme="dark"] :is(.rubrik--sport,.rubrik--gesellschaft,.rubrik--welt){--rubrik-kopf-text:#111111}
+/* seit 22.11.2026 eine Regel: Weiß und Schwarz tauschen überall. Ausnahme seit 23.12.2026: Der Rubrikname tauscht nicht,
+   weil seine Farbfläche nicht tauscht (--rubrik-kopf-text oben gilt hell wie dunkel). Die Linien tauschen weiter. */
 [data-theme="dark"] :is(.rk--linie-h,.rk--linie-v){background:#ffffff}
 [data-theme="dark"] .rubrik--gesellschaft{--rubrik-akzent:var(--gelb)}
 [data-theme="dark"] .rubrik--sport{--rubrik-akzent:#86aefc}

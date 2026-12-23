@@ -293,10 +293,11 @@ Seit 22.11.2026 gilt eine einzige Regel: Weiß und Schwarz tauschen exakt und ü
 Farbsatz in `styles.css` unter `:root[data-theme="dark"]`: Grund `#111111`, Schrift, Linien und Formen `#ffffff`,
 Sekundärtext `#9a9a9a`, Metadaten `#777`, Ocker → Gelb. Textakzente werden per `color-mix` zu 40 % mit Weiß aufgehellt,
 die Farbflächen der Plakate und Rubrikköpfe behalten Rot, Gelb, Blau.
-Schwarze Balken, Quadrate und Linien der Plakate und Köpfe werden weiß, weiße Schrift auf Farbe oder auf Balken wird schwarz
-(Rubriknamen, „im entwurf“). Ausnahme seit 23.12.2026: Auf der Farbfläche eines Artikelkopfs tauscht die Schrift nicht
-(Zeile über dem Titel, Titel, Untertitel: weiß auf Blau und Rot, schwarz auf Gelb, hell wie dunkel; Abschnitt 4). Die Fläche behält ihre Farbe,
-also behält die Schrift darauf ihre. Vorher stand im dunklen Modus Schwarz auf Blau (2,4 : 1) und Weiß auf Gelb (1,7 : 1). Statische Grafiken haben dunkle Zwillinge
+Schwarze Balken, Quadrate und Linien der Plakate und Köpfe werden weiß, weiße Schrift auf einem Balken wird schwarz
+(„im entwurf“). Ausnahme seit 23.12.2026: Auf einer Farbfläche tauscht die Schrift nicht, weder im Artikelkopf
+(Zeile über dem Titel, Titel, Untertitel; Abschnitt 4) noch im Rubrikkopf von Startseite und Archiv (Rubrikname, `--rubrik-kopf-text` in `rubriken.css`):
+weiß auf Blau und Rot, schwarz auf Gelb, hell wie dunkel. Die Fläche behält ihre Farbe,
+also behält die Schrift darauf ihre. Vorher stand im dunklen Modus Schwarz auf Blau (2,4 : 1) und Rot (3,8 : 1), im hellen Weiß auf Gelb (1,7 : 1). Statische Grafiken haben dunkle Zwillinge
 (`charts/dunkel.py` schreibt zu jeder `*.svg` eine `*.dunkel.svg` nach fester Farbtabelle); das Bild trägt `data-dunkel="…dunkel.svg"`,
 das Schalter-Skript tauscht die Quelle. Bilder ohne Zwilling liegen auf weißen Kacheln. Neue Grafik: `dunkel.py` laufen lassen, Attribut setzen.
 Das Dashboard № 04 hat ein eigenes dunkles Farbsystem (Etappe 3).
