@@ -355,6 +355,12 @@ tr.hervor td{font-weight:500}
    Ende des Felds, damit nach einem Zeilenumbruch keine Zeile mit einem Quadrat beginnt. */
 .meta--formen{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
 .meta--formen span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;background:var(--form,var(--gelb));margin:0 12px 0 10px;vertical-align:.15em}
+/* Themenwort als Link auf die Themenseite (seit 23.12.2026, zuerst „fußball“ in № 01, 03, 06): unterstrichen, damit es als
+   Link zu erkennen ist. Beim Überfahren und im Tastaturfokus die Formfarbe statt der Akzentfarbe, die auf dem Farbfeld
+   nicht zu sehen wäre (Blau auf Blau). */
+.analysekopf__farbe .meta a{border-bottom:1px solid currentColor;padding-bottom:1px}
+.analysekopf__farbe .meta a:hover{color:var(--form,var(--gelb))}
+.analysekopf__farbe .meta a:focus-visible{outline-color:var(--form,var(--gelb))}
 /* Die Zeile liegt über den Formen des Kopfs (sonst verdeckt eine Form die Schrift) und hält rechts den Platz frei,
    den eine Form oben rechts braucht: --frei am Absatz, unter 1100 px --frei-schmal (dort ist das Farbfeld schmal:
    bis 760 px so breit wie der Bildschirm, darüber die halbe Seite). Sie bricht dann vorher um. */

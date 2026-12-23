@@ -211,6 +211,16 @@ Ab ~15 Analysen: Thema-Wörter zu 3–5 Rubriken bündeln, jeder Rubrik ein Zeic
 (Kreis, Quadrat, Dreieck, Balken, Halbkreis). Das Zeichen erscheint dann in Vorgänger-Leiste,
 Archivfilter und Analysekopf. Farben bleiben pro Stück frei – so kollidiert Rubrik nie mit Akzent.
 
+Themenseiten (seit 23.12.2026): Eine Themenseite bündelt die Analysen zu einem Gegenstand, der in mehreren Stücken
+vorkommt. Die erste ist `de/fussballverbaende.html` (FIFA, UEFA, DFB): Titel, drei Sätze Einstieg, darunter je Verband
+eine Spalte im Raster des Archivs. Jede Zeile sagt, was die Analyse zu genau diesem Verband enthält; eine Analyse darf in
+mehreren Spalten stehen. Verlinkt ist die Seite vom Themenwort „fußball“ in der Zeile über dem Titel von № 01, 03 und 06
+(in № 06 über `THEMENSEITE` im Bauskript; Stil `.analysekopf__farbe .meta a` in `styles.css`) und vom Eintrag „thema“ in
+der Rubrik sport des Archivs. Erscheint eine neue Analyse zu einem der Verbände: Eintrag in der passenden Spalte ergänzen,
+die Zahl im Einstieg („Drei Analysen“), die Beschreibung und die Liste im JSON-LD (`mainEntity`) mitziehen und das
+Themenwort im Kopf der neuen Analyse verlinken. Die Seite gibt es nur deutsch; `hreflang` de und x-default zeigen auf sie
+selbst, die englischen Fassungen verlinken sie nicht.
+
 ---
 
 ## 7. Sprachen
