@@ -57,6 +57,10 @@
 .raster__boden{color:var(--weiss);padding:16px 6px 18px}
 .raster__boden .raster__titel{margin-bottom:4px}
 @media (max-width:560px){.raster__felder{grid-template-columns:1fr}}
+/* Sprungmarke (seit 23.12.2026): Satz, auf den № 06 im Vorspann direkt verweist. Wer über den Link kommt, landet
+   auf dem Satz und sieht ihn gelb markiert; ohne Ansprung sieht er aus wie der übrige Text. */
+.stelle{scroll-margin-top:30vh}
+.stelle:target{background:var(--gelb);color:#111;padding:.05em .2em;margin:0 -.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 </style>
 <script data-goatcounter="https://xandir.goatcounter.com/count" async src="/zaehler.js"></script>
 </head>
@@ -216,7 +220,7 @@
 
     <p>Dass ausgerechnet der AFC unterzeichnete, bestätigt dabei eine ältere Diagnose dieser Vermessung: Seine Loyalität galt nie dem Mann in Zürich, sondern den Interessen seiner Prinzipale am Golf. Als deren kommerzielle Interessen der Investorenplan kreuzte, fiel der Block. Gekaufte Loyalität ist eben transaktional; sie kündigt fristlos.</p>
 
-    <p>Zugleich wechselte die Deckung des Systems vor aller Augen das Material. Zehn Jahre lang war sie juristisch: nichts Justiziables, also nichts zu holen. Jetzt ist sie geopolitisch. Wer den Präsidenten des Gastgeberlandes als öffentlichen Fürsprecher hat, braucht keine Anwälte mehr, er hat eine Schutzmacht. Der Kalender der Entscheidung steht: Kandidatenfrist 18. November, Wahl auf dem 77. Kongress im März 2027 in Rabat, es wäre Infantinos letzte Amtszeit, bis 2031. Zum ersten Mal seit zehn Jahren ist der Ausgang keine Formsache.</p>
+    <p>Zugleich wechselte die Deckung des Systems vor aller Augen das Material. Zehn Jahre lang war sie juristisch: nichts Justiziables, also nichts zu holen. Jetzt ist sie geopolitisch. Wer den Präsidenten des Gastgeberlandes als öffentlichen Fürsprecher hat, braucht keine Anwälte mehr, er hat eine Schutzmacht. Der Kalender der Entscheidung steht: Kandidatenfrist 18. November, Wahl auf dem 77. Kongress im März 2027 in Rabat, es wäre Infantinos letzte Amtszeit, bis 2031. <span class="stelle" id="keine-formsache">Zum ersten Mal seit zehn Jahren ist der Ausgang keine Formsache.</span></p>
 
     <h2><span class="nr">7</span>was zu tun wäre: ist das system fifa reformierbar?</h2>
 

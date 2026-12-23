@@ -130,6 +130,16 @@ rechte Spalte fest 196 px (so viel brauchen drei Kalenderblätter nebeneinander)
 - Link in einer Kapitelüberschrift, im Vorspann und im Fließtext (`.artikel__text :is(h2,p) a`): `--ocker` (dunkel das
   Markengelb, hell Ocker), beim Überfahren die Akzentfarbe. Ohne die Regel erbt er die Schriftfarbe und ist nicht als Link
   zu erkennen
+- Schrift auf der Farbfläche des Kopfs tauscht nicht mit dem Modus (`.analysekopf__farbe .titel`, `.meta`): Titel und
+  Zeile über dem Titel sind auf Blau in beiden Modi weiß (7,9 : 1; schwarz wären 2,4 : 1). Die Fläche tauscht nicht,
+  also tauscht auch die Schrift darauf nicht. Ausnahme von der Tauschregel vom 22.11.2026, als Probe nur hier. Die
+  Zeile über dem Titel ist voll deckend, 13 px, Stärke 500, die Nummer fett
+- weiße Schrift steht nie auf dem gelben Kreis (1,7 : 1): zwischen 761 und 1199 px bricht der Titel in zwei Zeilen
+  (`max-width:6em`, Zeilenhöhe 1,05, damit die Punkte des Ü die Zeile darüber nicht berühren), bis 1049 px hält die
+  Zeile über dem Titel rechts 150 px frei. Ab 1200 px einzeilig wie bisher
+- Verweis auf eine Aussage in einem anderen Artikel zeigt auf den Satz, nicht auf die Seite: Sprungmarke
+  `span.stelle` mit `id` um den Satz (bisher in № 01: `#keine-formsache`), `scroll-margin-top:30vh`; beim Ansprung
+  (`:target`) gelb hinterlegt mit schwarzer Schrift, sonst unsichtbar. Die Regel steht im `<style>` der Zielseite
 
 Randnotizen nennen nur die Quelle (Medium, Datum), je Quelle ein Listenpunkt (`ul.feldliste` in `div.marginalie`,
 am Artikel die Klasse `randlisten`). Dazu bleiben nur Originalzitate, die der Text nicht wörtlich hat, Vorbehalte zur
@@ -243,7 +253,8 @@ Farbsatz in `styles.css` unter `:root[data-theme="dark"]`: Grund `#111111`, Schr
 Sekundärtext `#9a9a9a`, Metadaten `#777`, Ocker → Gelb. Textakzente werden per `color-mix` zu 40 % mit Weiß aufgehellt,
 die Farbflächen der Plakate und Rubrikköpfe behalten Rot, Gelb, Blau.
 Schwarze Balken, Quadrate und Linien der Plakate und Köpfe werden weiß, weiße Schrift auf Farbe oder auf Balken wird schwarz
-(Rubriknamen, „im entwurf“, Titel in blauen und roten Köpfen); Titel in gelben Köpfen werden weiß. Statische Grafiken haben dunkle Zwillinge
+(Rubriknamen, „im entwurf“, Titel in blauen und roten Köpfen); Titel in gelben Köpfen werden weiß. Ausnahme als Probe in № 06 seit 23.12.2026:
+Titel und Zeile über dem Titel bleiben auf der Farbfläche weiß (siehe „Probe in № 06“). Statische Grafiken haben dunkle Zwillinge
 (`charts/dunkel.py` schreibt zu jeder `*.svg` eine `*.dunkel.svg` nach fester Farbtabelle); das Bild trägt `data-dunkel="…dunkel.svg"`,
 das Schalter-Skript tauscht die Quelle. Bilder ohne Zwilling liegen auf weißen Kacheln. Neue Grafik: `dunkel.py` laufen lassen, Attribut setzen.
 Das Dashboard № 04 hat ein eigenes dunkles Farbsystem (Etappe 3).

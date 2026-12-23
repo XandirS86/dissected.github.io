@@ -57,6 +57,23 @@
 /* Seit v21 (23.12.2026, Wunsch des Autors: keine Trennpunkte mehr, sie wirken wie Standarddesign): die Angaben
    über dem Titel trennt ein kleines Quadrat in Gelb, die Form der Listenpunkte in der Farbe des Kreises. Es hängt
    am Ende des Felds, damit nach einem Zeilenumbruch keine Zeile mit einem Quadrat beginnt. Probe nur im Kopf von № 06. */
+/* Seit v29 (23.12.2026, Einwand des Autors: Titel schwarz auf Blau, Zeile darüber blass), Probe nur in № 06:
+   Schrift auf der Farbfläche tauscht nicht mit dem Modus. Die Fläche bleibt in beiden Modi blau, also bleibt auch
+   die Schrift darauf weiß (7,9:1; schwarz auf diesem Blau hat 2,4:1). Das ist eine Ausnahme von der Tauschregel
+   vom 22.11.2026 (DESIGN.md): Getauscht wird, wo der Grund tauscht. Die Zeile über dem Titel steht in vollem
+   Weiß, 13 statt 12 Pixel, mittlere Stärke, die Nummer fett. */
+.analysekopf__farbe .titel{color:#fff}
+.analysekopf__farbe .meta,[data-theme="dark"] .analysekopf__farbe .meta{color:#fff;opacity:1;font-size:13px;font-weight:500}
+.analysekopf__farbe .meta span:first-child{font-weight:700}
+/* Weiße Schrift ist auf dem gelben Kreis nicht lesbar (1,7:1), schwarze war es. Zwischen 761 und 1199 Pixel ist die
+   blaue Fläche so schmal, dass Titel und Zeile in den Kreis liefen. Dort bricht der Titel deshalb in zwei Zeilen
+   (die zweite liegt unter dem Kreis), und bis 1049 Pixel hält die Zeile rechts 150 Pixel frei. Nur Regeln mit
+   min-width, weil max-width bei gebrochenen Breiten (999,5) Lücken lässt. 14ch ist der Wert von .titel--artikel.
+   Zweizeilig braucht der Titel 1,05 Zeilenhöhe, sonst stoßen die Punkte des Ü an die Zeile darüber; .95 ist der
+   Wert von .titel und gilt ab 1200 Pixel wieder, damit der einzeilige Kopf dort unverändert bleibt. */
+@media (min-width:761px){.analysekopf__farbe .meta{padding-right:150px}.analysekopf__farbe .titel{max-width:6em;line-height:1.05}}
+@media (min-width:1050px){.analysekopf__farbe .meta{padding-right:0}}
+@media (min-width:1200px){.analysekopf__farbe .titel{max-width:14ch;line-height:.95}}
 .meta--formen{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
 .meta--formen span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;background:var(--gelb);margin:0 12px 0 10px;vertical-align:.15em}
 /* Seit v25 (23.12.2026, Wunsch des Autors): ein Link in einer Kapitelüberschrift steht in Gelb, beim Überfahren in
@@ -165,7 +182,7 @@
 <article class="artikel">
   <div class="artikel__text">
 
-    <p class="hypothese">Was ein goldener Herbst! Sturz der FIFA! Ahh nein, doch nicht; alles beim Alten… Wenn die Kastanien liegen, sammeln wir und basteln austauschbare Persona. Bewegung gegen den Status quo, dann Aufbruch in die Reform, abgerundet durch Verfall ins mediale Vergessen. Einfach alles zusammengeharkt, alles in den Sack und wieder fest verschnürt. Am 28. August stand <a href="001-der-fall-des-infantino.html">hier</a>: „Zum ersten Mal seit zehn Jahren ist der Ausgang keine Formsache.“ Das hatte sage und schreibe 11 Wochen gehalten. Und der Aufstand vom August? Niedergeschlagen! Glück für die FIFA: Sie verfügt über eine der geächtetsten Gegenschlagstechniken, die die moderne Kriegsführung zu bieten hat: 25 Millionen Dollar je Verband, ohne Bedingung. Die fließen an die Oberen (das sind die mit der Stimme) und dürfen dort versickern. Trickle-down, next level. Da kann man als potentiell „aufmüpfiges“ Mitgliedsland nur die Waffen strecken.</p>
+    <p class="hypothese">Was ein goldener Herbst! Sturz der FIFA! Ahh nein, doch nicht; alles beim Alten… Wenn die Kastanien liegen, sammeln wir und basteln austauschbare Persona. Bewegung gegen den Status quo, dann Aufbruch in die Reform, abgerundet durch Verfall ins mediale Vergessen. Einfach alles zusammengeharkt, alles in den Sack und wieder fest verschnürt. Am 28. August stand <a href="001-der-fall-des-infantino.html#keine-formsache">hier</a>: „Zum ersten Mal seit zehn Jahren ist der Ausgang keine Formsache.“ Das hatte sage und schreibe 11 Wochen gehalten. Und der Aufstand vom August? Niedergeschlagen! Glück für die FIFA: Sie verfügt über eine der geächtetsten Gegenschlagstechniken, die die moderne Kriegsführung zu bieten hat: 25 Millionen Dollar je Verband, ohne Bedingung. Die fließen an die Oberen (das sind die mit der Stimme) und dürfen dort versickern. Trickle-down, next level. Da kann man als potentiell „aufmüpfiges“ Mitgliedsland nur die Waffen strecken.</p>
     <h2><span class="nr">0</span>rückblick für faule: die fifa auf der mafia-skala (nicht faul? dann lies <a href="001-der-fall-des-infantino.html">hier</a>)</h2>
     <p>Kurz für alle, die <a href="001-der-fall-des-infantino.html">№ 01</a> nicht gelesen haben (verständlich, 5.000 Wörter + vllt. sogar noch ein bisschen nachdenken dabei). Die These: Die FIFA unter Infantino ist mafiös; ohne Gewalt, ohne Strafregister. Loyalität wird gekauft, die Aufsicht ernennt sich selbst, entschieden wird ohne Protokoll, Gegenkandidaten scheitern vor der Wahl, jeder einzelne Schritt ist legal. Fünf Merkmale aus der Mafia-Forschung ergeben leider nicht die volle Punktzahl. Mit 85 von 100 Punkten aber trotzdem Klassenbester: locker vor dem IOC (47) und sogar vor dem Boxverband IBA (78). Den hatte das IOC 2023 wegen Gazprom-Geld und unerledigter Reformen ausgeschlossen; angefangen hatte der Streit 2018 mit einem Präsidenten auf der US-Sanktionsliste für organisierte Kriminalität. Damit das nicht nur als reine Schimpftirade funktionieren sollte, habe ich versucht vier Bedingungen zu formulieren, die meine These widerlegen würden. Starten wir also damit in das Update.</p>
     <h2><span class="nr">1</span>was hielt und was nicht</h2>
