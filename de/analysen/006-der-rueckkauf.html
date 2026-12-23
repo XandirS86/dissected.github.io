@@ -59,6 +59,12 @@
    am Ende des Felds, damit nach einem Zeilenumbruch keine Zeile mit einem Quadrat beginnt. Probe nur im Kopf von № 06. */
 .meta--formen{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
 .meta--formen span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;background:var(--gelb);margin:0 12px 0 10px;vertical-align:.15em}
+/* Seit v25 (23.12.2026, Wunsch des Autors): ein Link in einer Kapitelüberschrift steht in Gelb, beim Überfahren in
+   der Akzentfarbe. --ocker ist das lesbare Gelb des Systems: im dunklen Modus das Markengelb, im hellen Ocker
+   (Gelb auf Weiß hätte 1,7:1). Ohne die Regel erbt der Link die Schriftfarbe und ist nicht als Link zu erkennen. */
+.artikel__text h2 a{color:var(--ocker)}
+.artikel__text h2 a:hover{color:var(--akzent)}
+[data-theme="dark"] .artikel__text h2 a:hover{color:color-mix(in srgb,var(--akzent) 60%,#fff)}
 /* Seit v18 (Wunsch des Autors): Angaben in zwei unabhängigen Spalten; lange Wörter trennen statt überlaufen.
    Seit v20 ab 1000 Pixel 2/5 zu 3/5, darunter halb und halb: die Skala braucht links rund 140 Pixel, sonst bricht
    sie um, und mit dem gekürzten Kopf ist 2/5 zu 3/5 niedriger als 1/3 zu 2/3 (gemessen bei 1440: 340 zu 360). */
