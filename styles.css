@@ -130,6 +130,24 @@ img,svg{max-width:100%;height:auto;display:block}
 }
 .analysekopf__farbe .meta{color:var(--weiss);opacity:.85;font-weight:400}
 .analysekopf__farbe .titel{position:relative;z-index:1}
+/* Schrift auf der Farbfläche (seit 23.12.2026, zuerst in № 06 v29): Die Fläche tauscht nicht mit dem Modus, also tauscht
+   auch die Schrift darauf nicht. Zeile über dem Titel, Titel und Untertitel sind hell wie dunkel weiß auf Blau und
+   Rot, schwarz (#111) auf Gelb. --auf-farbe leitet das aus der Helligkeit der Akzentfarbe ab (0,299 R + 0,587 G +
+   0,114 B; unter 140 von 255 weiß, sonst #111; Blau 73, Rot 90, Gelb 186), eine Angabe je Seite ist nicht nötig.
+   Die Selektoren sind mit Absicht stärker als die Regeln in den Stilblöcken der Seiten (№ 04 und № 05 setzen dort
+   --schwarz, das mit dem Modus tauscht). Browser ohne relative Farben (vor 2024) behalten den Tausch von oben.
+   Die Zeile über dem Titel ist voll deckend, 13 px, Stärke 500, die Nummer fett. */
+.analysekopf .analysekopf__farbe .meta{opacity:1;font-size:13px;font-weight:500}
+.analysekopf .analysekopf__farbe .meta span:first-child{font-weight:700}
+@supports (color:rgb(from red calc(255 - r) g b)){
+  .analysekopf .analysekopf__farbe{--auf-kanal:clamp(17,(140 - (r*.299 + g*.587 + b*.114))*1000,255);--auf-farbe:rgb(from var(--akzent) var(--auf-kanal) var(--auf-kanal) var(--auf-kanal));color:var(--auf-farbe)}
+  .analysekopf .analysekopf__farbe :is(.meta,.titel,.untertitel){color:var(--auf-farbe)}
+}
+/* Im zweispaltigen Kopf (ab 761 px) ist das Farbfeld schmal, ab 1100 px 560 px. Passt die Zeile über dem Titel ab
+   1100 px neben einer Form oben rechts nicht in eine Zeile, nimmt --sperrung am Absatz die Sperrung zurück (.2em ist
+   der Wert von .meta), sonst stünde das Datum allein in einer zweiten Zeile (№ 04: zwei lange Angaben neben dem
+   Quadrat; mit .14em bleiben 12 px Abstand, und die Zeile bricht unter 1100 px so um wie vorher mit 12 px Schrift). */
+@media (min-width:761px){.analysekopf .analysekopf__farbe .meta--formen{letter-spacing:var(--sperrung,.2em)}}
 .analysekopf__daten{
   padding:36px 0 36px var(--rand);
   display:grid;grid-template-columns:1fr 1fr;gap:20px var(--rand);

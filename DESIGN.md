@@ -134,6 +134,23 @@ Regeln (Klassen in `styles.css`, Abschnitt „Kopf als Prüfzettel“):
   Die Zeile liegt über den Formen des Kopfs. Sitzt oben rechts eine Form, hält `--frei` (unter 1100 px: `--frei-schmal`)
   am Absatz den Platz frei, und die Zeile bricht vorher um. Steht unter dem Titel ein Untertitel und unten rechts eine
   Form, hält `--frei-unten` am Farbfeld (`div.analysekopf__farbe`) unter 1100 px den Platz darunter frei
+- Schrift auf der Farbfläche (`div.analysekopf__farbe`: Zeile über dem Titel, Titel, Untertitel) tauscht nicht mit dem
+  Modus, weil die Fläche nicht tauscht: hell wie dunkel weiß auf Blau (7,9 : 1) und Rot (5,0 : 1), schwarz `#111` auf
+  Gelb (11,2 : 1). `styles.css` leitet die Farbe aus der Helligkeit der Akzentfarbe ab (`--auf-farbe`), eine Angabe je
+  Seite ist nicht nötig; die Regel ist stärker als die Farbangaben in den Stilblöcken von № 04 und № 05. Browser ohne
+  relative Farben (vor 2024) behalten den Tausch. Die Zeile über dem Titel ist voll deckend, 13 px, Stärke 500, die
+  Nummer fett. Zuerst in № 06 erprobt (v29); № 06 trägt dieselben Werte noch im eigenen `<style>`-Block
+- Schrift steht nie auf einer Form, auf der sie nicht lesbar ist. Schwarze Formen tauschen weiter mit dem Modus: Im
+  dunklen Modus sind sie weiß wie die Schrift auf Blau und Rot, im hellen schwarz wie die Schrift auf Gelb. Geprüft
+  wird je Kopf von 320 bis 1920 px in beiden Modi. Ausgewichen wird mit `--frei`, `--frei-schmal` und `--frei-unten`
+  (№ 03 deutsch: `--frei-unten:80px`, sonst läuft der Titel am Handy über das Quadrat). Eine Linie neben dem Text
+  hängt am Seitenrand (`left:calc(var(--rand) - 8px)`, № 01), damit sie am Handy nicht durch die Buchstaben läuft.
+  Der Untertitel von № 03 englisch ist 36 statt 40 Zeichen breit, sonst läuft er zwischen 1100 und 1134 px unter das
+  Quadrat
+- die Zeile über dem Titel steht ab 1100 px in einer Zeile. Passt sie neben einer Form oben rechts nicht, nimmt
+  `--sperrung` am Absatz die Sperrung zurück (Vorgabe `.2em`, wirkt ab 761 px; № 04: `.14em`), statt das Datum allein
+  in eine zweite Zeile zu schieben. Zwischen 1000 und 1098 px bricht die Zeile von № 04 weiter vor dem Datum um, das
+  war schon mit 12 px so
 - „methodik und quellen“ als kurze Liste: `ul.feldliste.methodik` statt `p.methodik`, jeder Punkt beginnt mit einem
   Stichwort (`b`, mit Doppelpunkt). Beginnt der Satz schon mit seinem Stichwort, wird der Satzanfang zum Stichwort.
   Eine Aufzählung von Quellen steht als Unterliste im Punkt (`ul.feldliste`, bisher № 01). In allen Artikeln seit
@@ -158,10 +175,6 @@ und gelten noch nicht für die anderen Artikel:
 - Link in einer Kapitelüberschrift, im Vorspann und im Fließtext (`.artikel__text :is(h2,p) a`): `--ocker` (dunkel das
   Markengelb, hell Ocker), beim Überfahren die Akzentfarbe. Ohne die Regel erbt er die Schriftfarbe und ist nicht als Link
   zu erkennen
-- Schrift auf der Farbfläche des Kopfs tauscht nicht mit dem Modus (`.analysekopf__farbe .titel`, `.meta`): Titel und
-  Zeile über dem Titel sind auf Blau in beiden Modi weiß (7,9 : 1; schwarz wären 2,4 : 1). Die Fläche tauscht nicht,
-  also tauscht auch die Schrift darauf nicht. Ausnahme von der Tauschregel vom 22.11.2026, als Probe nur hier. Die
-  Zeile über dem Titel ist voll deckend, 13 px, Stärke 500, die Nummer fett
 - weiße Schrift steht nie auf dem gelben Kreis (1,7 : 1): zwischen 761 und 1199 px bricht der Titel in zwei Zeilen
   (`max-width:6em`, Zeilenhöhe 1,05, damit die Punkte des Ü die Zeile darüber nicht berühren), bis 1049 px hält die
   Zeile über dem Titel rechts 150 px frei. Ab 1200 px einzeilig wie bisher
@@ -281,8 +294,9 @@ Farbsatz in `styles.css` unter `:root[data-theme="dark"]`: Grund `#111111`, Schr
 Sekundärtext `#9a9a9a`, Metadaten `#777`, Ocker → Gelb. Textakzente werden per `color-mix` zu 40 % mit Weiß aufgehellt,
 die Farbflächen der Plakate und Rubrikköpfe behalten Rot, Gelb, Blau.
 Schwarze Balken, Quadrate und Linien der Plakate und Köpfe werden weiß, weiße Schrift auf Farbe oder auf Balken wird schwarz
-(Rubriknamen, „im entwurf“, Titel in blauen und roten Köpfen); Titel in gelben Köpfen werden weiß. Ausnahme als Probe in № 06 seit 23.12.2026:
-Titel und Zeile über dem Titel bleiben auf der Farbfläche weiß (siehe „Probe in № 06“). Statische Grafiken haben dunkle Zwillinge
+(Rubriknamen, „im entwurf“). Ausnahme seit 23.12.2026: Auf der Farbfläche eines Artikelkopfs tauscht die Schrift nicht
+(Zeile über dem Titel, Titel, Untertitel: weiß auf Blau und Rot, schwarz auf Gelb, hell wie dunkel; Abschnitt 4). Die Fläche behält ihre Farbe,
+also behält die Schrift darauf ihre. Vorher stand im dunklen Modus Schwarz auf Blau (2,4 : 1) und Weiß auf Gelb (1,7 : 1). Statische Grafiken haben dunkle Zwillinge
 (`charts/dunkel.py` schreibt zu jeder `*.svg` eine `*.dunkel.svg` nach fester Farbtabelle); das Bild trägt `data-dunkel="…dunkel.svg"`,
 das Schalter-Skript tauscht die Quelle. Bilder ohne Zwilling liegen auf weißen Kacheln. Neue Grafik: `dunkel.py` laufen lassen, Attribut setzen.
 Das Dashboard № 04 hat ein eigenes dunkles Farbsystem (Etappe 3).
