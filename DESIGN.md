@@ -11,7 +11,7 @@ Laute Hülle, ruhiger Text. Jede Analyse ist ein Einzelstück – aber nur im Ko
 |-----------------------------------------|--------------------------------------------------|
 | Kopfzeile, Fußzeile, Navigation         | Akzentfarbe (`--akzent`: rot, blau oder gelb)    |
 | Lesekörper: Zeilenmaß, Typo, Abstände   | Komposition im Plakatkopf (Formen, Position)     |
-| Analysekopf-Felder (daten, methode, konfidenz, stand) | Kapitelzahl und -titel               |
+| Analysekopf: vier Fragen (wie sicher, maßstab, quellen, stand) | Kapitelzahl und -titel      |
 | Chart- und Tabellenstil                 | Welche Charts, welche Marginalien                |
 | Archiv, Startseiten-Logik               | —                                                |
 
@@ -95,38 +95,61 @@ Drei Grundmuster, die immer funktionieren:
 
 ## 4. Der Analysekopf (Pflichtfelder)
 
-| Feld       | Inhalt                                                            |
-|------------|-------------------------------------------------------------------|
-| daten      | Quellen, Zeitraum, Stichprobe                                     |
-| methode    | Modell, Zerlegung, wichtigste Definition – in maximal zwei Zeilen |
-| konfidenz  | hoch / mittel / niedrig – und im letzten Kapitel begründet        |
-| stand      | Erstveröffentlichung, letzte Änderung                             |
+Der Kopf ist ein Prüfzettel (seit 23.12.2026, zuerst in № 06, danach in allen Artikeln). Er beantwortet vier Fragen,
+die einander ausschließen und zusammen alles abdecken. In jeder Zeile steht der Name links und der Wert rechts,
+in einfachen Wörtern statt Fachwörtern.
+
+| Frage      | englisch     | Feld im Entwurf  | Inhalt                                                            |
+|------------|--------------|------------------|-------------------------------------------------------------------|
+| wie sicher | how certain  | konfidenz        | Aussagen mit Stufe: belegt, gestützt, Deutung                     |
+| maßstab    | yardstick    | methode          | woran gemessen wird; der Wert ist eine Anzahl                     |
+| quellen    | sources      | daten            | worauf sich der Text stützt, nach Art; der Wert ist eine Anzahl   |
+| stand      | status       | stand, nachtrag  | Kalenderblätter in zeitlicher Folge                               |
 
 Dazu im Text als erstes Element die **Hypothese** (ein Satz, `.hypothese`).
 Die Kapitel sind nummeriert, weil eine Analyse eine Reihenfolge hat: Befund → Zerlegung → Bedeutung.
 
-Seit 23.12.2026 stehen die Angaben in allen Artikeln als kurze Listen in zwei unabhängigen Spalten: links konfidenz
-und stand (bei einem Nachtrag davor nachtrag), rechts daten und methode. Ab 1000 px Breite 1 : 2, darunter 2 : 3.
-Markup: `div.analysekopf__daten.analysekopf__daten--spalten` mit zwei `dl.analysekopf__spalte`, die Punkte als
-`ul.feldliste`. Keine Trennpunkte im Fluss, kein Punkt am Ende eines Listenpunkts.
+Regeln (Klassen in `styles.css`, Abschnitt „Kopf als Prüfzettel“):
 
-Probe in № 06 (seit 23.12.2026, noch nicht in den anderen Artikeln): Der Kopf als Prüfzettel. Er beantwortet vier
-Fragen, die einander ausschließen und zusammen alles abdecken: wie sicher (Ergebnis), maßstab (Verfahren), quellen
-(Grundlage), stand (Gültigkeit). Links wie sicher und maßstab, rechts quellen und stand. Die linke Spalte ist die
-breitere, weil dort ausgeschriebene Aussagen stehen: unter 1000 px 4 : 3, ab 1000 px 3 : 2, ab 1100 px bekommt die
-rechte Spalte fest 196 px (so viel brauchen drei Kalenderblätter nebeneinander). Regeln:
-
-- Überschriften (`dt`) und Werte in der Akzentfarbe, Bezeichnungen grau
-- je Zeile der Name links und der Wert rechts (`ul.werte`, Wert als `span.wert`), einfache Wörter statt Fachwörter
+- Markup: `div.analysekopf__daten.analysekopf__daten--zettel` mit zwei `dl.analysekopf__spalte`. Links wie sicher und
+  maßstab, rechts quellen und stand. Die linke Spalte ist die breitere, weil dort ausgeschriebene Aussagen stehen:
+  unter 1000 px 4 : 3, ab 1000 px 3 : 2, ab 1100 px bekommt die rechte Spalte fest 196 px (so viel brauchen drei
+  Kalenderblätter nebeneinander)
+- Überschriften (`dt`) und Werte in der Akzentfarbe (`--a`), Bezeichnungen grau. Gelbe Stücke (Rubrik gesellschaft)
+  setzen `--a` in der Seite auf `--ocker`, weil Gelb auf Weiß als Schrift nicht lesbar ist
+- je Zeile der Name links und der Wert rechts (`ul.werte`, Wert als `span.wert`)
 - der Name nennt die Aussage, die bewertet oder gezählt wird, mit konkreten Namen statt Oberbegriffen („Stimmen für
   Infantino“ statt „Mehrheit“, „Vergleich mit Mafia und IOC“ statt „Vergleich“). Prüfstein: Versteht die Zeile, wer
   den Artikel nicht kennt? Verständlichkeit geht vor Kopfhöhe
-- wie sicher: drei Stufen als drei Quadrate (`span.skala__wert`): belegt, gestützt, Deutung; darunter die Legende
-  (`p.legende`). Quadrate bedeuten im Kopf nur das
-- maßstab und quellen: der Wert ist eine Anzahl
-- stand: drei Kalenderblätter in zeitlicher Folge (`ol.blaetter`): Vorgänger erschienen, dieser Stand, nächster
-  Messpunkt. Gefüllt heißt vergangen, offen heißt kommt noch. Ab 1100 px nebeneinander, darunter untereinander
-- Zeile über dem Titel ohne Trennpunkte (`p.meta.meta--formen`): zwischen den Angaben ein gelbes Quadrat von 5 px
+- wie sicher: drei Stufen als drei Quadrate (`span.skala__wert`): belegt 3, gestützt 2, Deutung 1 (englisch
+  documented, supported, interpretation); darunter die Legende (`p.skala__legende`). Quadrate bedeuten im Kopf nur das.
+  Die früheren Stufen heißen jetzt so: hoch = belegt, mittel = gestützt, Lesart = Deutung
+- maßstab und quellen: der Wert ist eine Anzahl. Gezählt wird, was die Seite selbst nennt; was sie nicht hergibt,
+  bleibt aus dem Kopf und steht unter „methodik und quellen“
+- stand: Kalenderblätter in zeitlicher Folge (`ol.blaetter`), gefüllt (`li.an`) heißt vergangen, offen heißt kommt
+  noch. Mögliche Blätter: Datenstand (wenn die Seite ihn nennt), erschienen, letzte Änderung, Fortsetzung, bei einem
+  Nachtrag davor der Vorgänger, danach der nächste Messpunkt. Ab 1100 px nebeneinander, darunter untereinander
+- Zeile über dem Titel ohne Trennpunkte (`p.meta.meta--formen`, jede Angabe ein `span`): zwischen den Angaben ein
+  gelbes Quadrat von 5 px. Auf gelbem Farbfeld (Rubrik gesellschaft) setzt `--form` am Absatz Rot.
+  Die Zeile liegt über den Formen des Kopfs. Sitzt oben rechts eine Form, hält `--frei` (unter 1100 px: `--frei-schmal`)
+  am Absatz den Platz frei, und die Zeile bricht vorher um. Steht unter dem Titel ein Untertitel und unten rechts eine
+  Form, hält `--frei-unten` am Farbfeld (`div.analysekopf__farbe`) unter 1100 px den Platz darunter frei
+- „methodik und quellen“ als kurze Liste: `ul.feldliste.methodik` statt `p.methodik`, jeder Punkt beginnt mit einem
+  Stichwort. Bisher nur in № 06; in den anderen Artikeln steht dort noch ein Absatz
+- Keine Trennpunkte im Fluss, kein Punkt am Ende eines Listenpunkts
+
+№ 04 ist ein Dashboard: Der Prüfzettel steht dort nicht neben dem Titel, sondern im Abschnitt „Wie ist das gebaut?“.
+Die Klasse `legende` gehört dort den Diagrammen (ein Skript füllt jedes Element dieser Klasse), deshalb heißt die
+Legende der Skala `skala__legende`.
+
+Übergang (Stand 23.12.2026): № 06 trägt dieselben Regeln noch im eigenen `<style>`-Block und nennt die Legende
+`p.legende` (in `styles.css` als zweiter Name erhalten). Die Fassung davor (Angaben als Listen, links konfidenz und
+stand, rechts daten und methode, Klasse `analysekopf__daten--spalten`) steht noch in `styles.css`, bis keine Seite
+sie mehr benutzt.
+
+Probe in № 06 (seit 23.12.2026). Die folgenden Regeln stehen im `<style>` der jeweiligen Seite, nicht in `styles.css`,
+und gelten noch nicht für die anderen Artikel:
+
 - Link in einer Kapitelüberschrift, im Vorspann und im Fließtext (`.artikel__text :is(h2,p) a`): `--ocker` (dunkel das
   Markengelb, hell Ocker), beim Überfahren die Akzentfarbe. Ohne die Regel erbt er die Schriftfarbe und ist nicht als Link
   zu erkennen

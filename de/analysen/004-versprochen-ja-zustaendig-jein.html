@@ -212,6 +212,14 @@ svg rect[fill="url(#dotsU)"],svg path[fill="url(#dotsU)"]{stroke:#9a9a9a;stroke-
 .anleitung .analysekopf__daten{padding:0 0 26px;margin:0 0 18px;border-bottom:1px solid var(--line)}
 @media (max-width:760px){.analysekopf__vorspann{padding:24px 0}.kurz__spalten{grid-template-columns:1fr}}
 .ebene .legende{margin:0 0 18px}
+/* Prüfzettel (23.12.2026, wie № 06): Akzent in lesbarem Ocker, Maße des Kopfs statt der Aufbauanleitung */
+.analysekopf__daten--zettel,[data-theme="dark"] .analysekopf__daten--zettel{--a:var(--ocker)}
+.anleitung .analysekopf__daten--zettel{max-width:480px}   /* Breite wie neben dem Titel der anderen Artikel, sonst stehen Name und Wert zu weit auseinander */
+.anleitung .analysekopf__daten--zettel dl{max-width:none}
+.anleitung .analysekopf__daten--zettel dt{font-family:inherit;font-weight:700;margin:0}
+.anleitung .analysekopf__daten--zettel dd{margin:2px 0 0;font-size:13px;color:var(--grau)}
+/* schmale Handys: eine Spalte, sonst bricht neben den fünfstelligen Zahlen ein Wort mitten durch */
+@media (max-width:420px){.anleitung .analysekopf__daten--zettel{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script data-goatcounter="https://xandir.goatcounter.com/count" async src="/zaehler.js"></script>
 </head>
@@ -230,7 +238,7 @@ svg rect[fill="url(#dotsU)"],svg path[fill="url(#dotsU)"]{stroke:#9a9a9a;stroke-
 
 <section class="analysekopf">
   <div class="analysekopf__farbe">
-    <p class="meta">№ 04 · gesellschaft · landtagswahlen · 17.10.2026</p>
+    <p class="meta meta--formen" style="--form:var(--rot);--frei:46px;--frei-schmal:66px"><span>№ 04</span><span>gesellschaft</span><span>landtagswahlen</span><span>17.10.2026</span></p>
     <h1 class="titel titel--artikel">Versprochen: ja. Zuständig: jein.</h1>
     <p class="untertitel">Wahlversprechen im Check (laufend aktualisiert/erweitert). Bisher 48 Wahlprogramme zu 8 Landtagswahlen, sortiert und bewertet nach Zuständigkeit (Land, Bund, Kommune). Ergebnis: Nur 61 Prozent der Versprechen liegen beim Land, bei jedem vierten steht nicht einmal drin, wer zuständig wäre.</p>
     <span class="form form--dreieck" style="right:-30px;bottom:-24px;border-left:120px solid transparent;border-right:120px solid transparent;border-bottom:200px solid var(--rot)"></span>
@@ -439,12 +447,16 @@ durchgezählt, verortet, nachgeprüft; uuund nochmal nachgeprüft...
 
 <section class="stufe anleitung" id="s6">
   <h2 class="frage">Wie ist das gebaut?</h2>
-  <dl class="analysekopf__daten">
-    <div><dt>daten</dt><dd>48 Wahlprogramme zu acht Landtagswahlen 2024–2026 (Sachsen, Thüringen, Brandenburg, Hamburg, Baden-Württemberg, Rheinland-Pfalz, Sachsen-Anhalt, Berlin)<br>4.640 Seiten · 28.071 Positionen · 33.343 Belege</dd></div>
-    <div><dt>konfidenz</dt><dd class="konfidenz">hoch<br><a href="#konfidenz">Begründung im Absatz „Konfidenz: hoch, und warum“</a></dd></div>
-    <div><dt>methode</dt><dd>Zerlegung in einzelne Forderungen, je Forderung ein Zuständigkeitscode (D B F K S U)<br>Landeshebel = Anteil D + B</dd></div>
-    <div><dt>stand</dt><dd>17.10.2026<br>Letzte Änderung: 18.10.2026 (Seitenkopf, Glossar)</dd></div>
-  </dl>
+  <div class="analysekopf__daten analysekopf__daten--zettel">
+    <dl class="analysekopf__spalte">
+      <div><dt>wie sicher</dt><dd><ul class="werte"><li><span><a href="#konfidenz">Zählung der Versprechen</a></span><span class="skala__wert" role="img" aria-label="belegt" title="belegt"><span class="an"></span><span class="an"></span><span class="an"></span></span></li><li><span>Zuordnung zu Land, Bund oder Kommune</span><span class="skala__wert" role="img" aria-label="belegt" title="belegt"><span class="an"></span><span class="an"></span><span class="an"></span></span></li></ul><p class="skala__legende"><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span class="an"></span><span class="an"></span></span>belegt</span><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span class="an"></span><span></span></span>gestützt</span><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span></span><span></span></span>Deutung</span></p></dd></div>
+      <div><dt>maßstab</dt><dd><ul class="werte"><li><span>Mögliche Zuständigkeiten je Versprechen</span><span class="wert">6</span></li><li><span>davon in der Hand des Landes</span><span class="wert">2</span></li></ul></dd></div>
+    </dl>
+    <dl class="analysekopf__spalte">
+      <div><dt>quellen</dt><dd><ul class="werte"><li><span>Wahlprogramme</span><span class="wert">48</span></li><li><span>Landtagswahlen</span><span class="wert">8</span></li><li><span>Seiten</span><span class="wert">4.640</span></li><li><span>Versprechen</span><span class="wert">28.071</span></li><li><span>Belegstellen</span><span class="wert">33.343</span></li></ul></dd></div>
+      <div><dt>stand</dt><dd><ol class="blaetter"><li class="an"><time datetime="2026-10-17"><b>17</b><i>okt 26</i></time><span>№&nbsp;04 erschienen</span></li><li class="an"><time datetime="2026-10-18"><b>18</b><i>okt 26</i></time><span>letzte Änderung</span></li></ol></dd></div>
+    </dl>
+  </div>
   <div class="karte">
     <div class="nr">Aufbauanleitung</div>
     <dl>

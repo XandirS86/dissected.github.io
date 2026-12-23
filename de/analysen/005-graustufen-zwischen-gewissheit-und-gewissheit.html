@@ -52,6 +52,8 @@
 /* Textakzente in lesbarem Ocker statt Gelb */
 .artikel__text h2 .nr,sup.ref,.marginalie .nr,.konfidenz,.kernsatz{color:var(--ocker)}
 [data-theme="dark"] :is(.artikel__text h2 .nr,sup.ref,.marginalie .nr,.konfidenz,.kernsatz){color:var(--gelb)}
+/* Prüfzettel im Kopf (seit v53): Überschriften und Werte ebenfalls in Ocker, dunkel im Markengelb */
+.analysekopf__daten--zettel,[data-theme="dark"] .analysekopf__daten--zettel{--a:var(--ocker)}
 .kernsatz{font-size:19px;line-height:1.5;font-weight:500;margin:1.6em 0;padding:0 0 0 18px;border-left:3px solid var(--rot)}
 .fragen{margin:0 0 1.4em;padding-left:1.4em}.fragen li{margin:0 0 .4em}
 /* Randnotizen als Liste (div statt p): Ziffer in eigener Zeile; die übrigen bleiben Absätze mit Ziffer im Fluss */
@@ -81,7 +83,8 @@ div.marginalie .nr{display:block;margin:0 0 2px}
 
 <section class="analysekopf">
   <div class="analysekopf__farbe">
-    <p class="meta">№ 05 · gesellschaft · abtreibung · 10.11.2026</p>
+    <!-- Zeile über dem Titel ohne Trennpunkte (wie № 06 seit v21): Quadrate sonst gelb, auf dem gelben Farbfeld hier Rot -->
+    <p class="meta meta--formen" style="--form:var(--rot)"><span>№ 05</span><span>gesellschaft</span><span>abtreibung</span><span>10.11.2026</span></p>
     <h1 class="titel titel--artikel">Graustufen zwischen Gewissheit und Gewissheit</h1>
     <span class="form form--balken schwarz" style="width:100%;height:10px;top:0;left:0"></span>
     <!-- Bild zu № 05, wie im Plakat der Startseite: die Waage. Rotes Dreieck als Auflager, schwarzer Balken, zwei gleiche Gewichte, und sie steht trotzdem schief. -->
@@ -92,14 +95,14 @@ div.marginalie .nr{display:block;margin:0 0 2px}
       <span class="form form--balken schwarz entwurf-band" style="left:0;right:0;bottom:0;height:26px">im entwurf</span>
     </span>
   </div>
-  <div class="analysekopf__daten analysekopf__daten--spalten">
+  <div class="analysekopf__daten analysekopf__daten--zettel">
     <dl class="analysekopf__spalte">
-      <div><dt>konfidenz</dt><dd class="konfidenz"><ul class="feldliste"><li>Tatsachen: mittel bis hoch</li><li>Wochenangaben schwanken mit der Zählweise</li><li>Wertungen: keine Konfidenz möglich, sie sind normativ und als solche gekennzeichnet</li></ul></dd></div>
-      <div><dt>stand</dt><dd><ul class="feldliste"><li>10.11.2026</li><li>letzte Änderung: 14.11.2026</li></ul></dd></div>
+      <div><dt>wie sicher</dt><dd><ul class="werte"><li><span>Zahlen aus Statistik und Umfragen</span><span class="skala__wert" role="img" aria-label="gestützt" title="gestützt"><span class="an"></span><span class="an"></span><span></span></span></li><li><span>Wochenangaben zur Entwicklung des Fetus</span><span class="skala__wert" role="img" aria-label="gestützt" title="gestützt"><span class="an"></span><span class="an"></span><span></span></span></li><li><span>Meine Wertungen</span><span class="skala__wert" role="img" aria-label="Deutung" title="Deutung"><span class="an"></span><span></span><span></span></span></li></ul><p class="skala__legende"><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span class="an"></span><span class="an"></span></span>belegt</span><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span class="an"></span><span></span></span>gestützt</span><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span></span><span></span></span>Deutung</span></p></dd></div>
+      <div><dt>maßstab</dt><dd><ul class="werte"><li><span>Seiten, nach demselben Maßstab geprüft</span><span class="wert">2</span></li><li><span>Geprüfte Grenzen (Befruchtung, Geburt und andere)</span><span class="wert">4</span></li></ul></dd></div>
     </dl>
     <dl class="analysekopf__spalte">
-      <div><dt>daten</dt><dd><ul class="feldliste"><li>Ipsos 2023, ALLBUS 1990 bis 2021, Forschungsgruppe Wahlen 2023, Pew 2024</li><li>Übersichtsarbeiten zur Hirnentwicklung des Fetus, Bayne und andere 2023</li><li>Thomson 1971, Hume 1739, Rawls 1993, Hursthouse 1991, Augustinus, Adams 1997</li><li>Quellen zur Rechtsgeschichte</li><li>Stand der Recherche: 05.11.2026</li></ul></dd></div>
-      <div><dt>methode</dt><dd><ul class="feldliste"><li>Tatsache und Wertung getrennt</li><li>jede Position auf Stimmigkeit geprüft, auch die eigene</li><li>die Prüfung gilt für beide Seiten</li></ul></dd></div>
+      <div><dt>quellen</dt><dd><ul class="werte"><li><span>Umfragen</span><span class="wert">4</span></li><li><span>Studien zur Entwicklung des Fetus</span><span class="wert">12</span></li><li><span>Philosophie und Theorie</span><span class="wert">6</span></li></ul></dd></div>
+      <div><dt>stand</dt><dd><ol class="blaetter"><li class="an"><time datetime="2026-11-05"><b>05</b><i>nov 26</i></time><span>Stand der Recherche</span></li><li class="an"><time datetime="2026-11-10"><b>10</b><i>nov 26</i></time><span>№&nbsp;05 erschienen</span></li><li class="an"><time datetime="2026-11-14"><b>14</b><i>nov 26</i></time><span>letzte Änderung</span></li></ol></dd></div>
     </dl>
   </div>
 </section>
