@@ -112,16 +112,20 @@ Markup: `div.analysekopf__daten.analysekopf__daten--spalten` mit zwei `dl.analys
 
 Probe in № 06 (seit 23.12.2026, noch nicht in den anderen Artikeln): Der Kopf als Prüfzettel. Er beantwortet vier
 Fragen, die einander ausschließen und zusammen alles abdecken: wie sicher (Ergebnis), maßstab (Verfahren), quellen
-(Grundlage), stand (Gültigkeit). Links wie sicher und maßstab, rechts quellen und stand; ab 1000 px 2 : 3, darunter
-1 : 1. Regeln:
+(Grundlage), stand (Gültigkeit). Links wie sicher und maßstab, rechts quellen und stand. Die linke Spalte ist die
+breitere, weil dort ausgeschriebene Aussagen stehen: unter 1000 px 4 : 3, ab 1000 px 3 : 2, ab 1100 px bekommt die
+rechte Spalte fest 196 px (so viel brauchen drei Kalenderblätter nebeneinander). Regeln:
 
 - Überschriften (`dt`) und Werte in der Akzentfarbe, Bezeichnungen grau
 - je Zeile der Name links und der Wert rechts (`ul.werte`, Wert als `span.wert`), einfache Wörter statt Fachwörter
+- der Name nennt die Aussage, die bewertet oder gezählt wird, mit konkreten Namen statt Oberbegriffen („Stimmen für
+  Infantino“ statt „Mehrheit“, „Vergleich mit Mafia und IOC“ statt „Vergleich“). Prüfstein: Versteht die Zeile, wer
+  den Artikel nicht kennt? Verständlichkeit geht vor Kopfhöhe
 - wie sicher: drei Stufen als drei Quadrate (`span.skala__wert`): belegt, gestützt, Deutung; darunter die Legende
   (`p.legende`). Quadrate bedeuten im Kopf nur das
 - maßstab und quellen: der Wert ist eine Anzahl
 - stand: drei Kalenderblätter in zeitlicher Folge (`ol.blaetter`): Vorgänger erschienen, dieser Stand, nächster
-  Messpunkt. Gefüllt heißt vergangen, offen heißt kommt noch. Ab 1000 px nebeneinander, darunter untereinander
+  Messpunkt. Gefüllt heißt vergangen, offen heißt kommt noch. Ab 1100 px nebeneinander, darunter untereinander
 - Zeile über dem Titel ohne Trennpunkte (`p.meta.meta--formen`): zwischen den Angaben ein gelbes Quadrat von 5 px
 - Link in einer Kapitelüberschrift (`.artikel__text h2 a`): `--ocker` (dunkel das Markengelb, hell Ocker), beim Überfahren die
   Akzentfarbe. Ohne die Regel erbt er die Schriftfarbe und ist nicht als Link zu erkennen
