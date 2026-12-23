@@ -385,3 +385,6 @@ tr.hervor td{font-weight:500}
 .artikel__text > ul.methodik{font-size:.65em;margin:0 0 1.4em}
 .methodik li+li{margin-top:.5em}
 .methodik li::before{opacity:.55}
+/* Unterliste in einem Punkt (№ 01: je Quelle ein Unterpunkt), enger gesetzt als die Punkte selbst */
+.methodik .feldliste{margin-top:.3em}
+.methodik .feldliste li+li{margin-top:.2em}

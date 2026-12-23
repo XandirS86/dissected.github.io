@@ -135,7 +135,12 @@ Regeln (Klassen in `styles.css`, Abschnitt „Kopf als Prüfzettel“):
   am Absatz den Platz frei, und die Zeile bricht vorher um. Steht unter dem Titel ein Untertitel und unten rechts eine
   Form, hält `--frei-unten` am Farbfeld (`div.analysekopf__farbe`) unter 1100 px den Platz darunter frei
 - „methodik und quellen“ als kurze Liste: `ul.feldliste.methodik` statt `p.methodik`, jeder Punkt beginnt mit einem
-  Stichwort. Bisher nur in № 06; in den anderen Artikeln steht dort noch ein Absatz
+  Stichwort (`b`, mit Doppelpunkt). Beginnt der Satz schon mit seinem Stichwort, wird der Satzanfang zum Stichwort.
+  Eine Aufzählung von Quellen steht als Unterliste im Punkt (`ul.feldliste`, bisher № 01). In allen Artikeln seit
+  23.12.2026; № 04 hat keinen solchen Absatz, dort steht die „Aufbauanleitung“
+- Randnotizen nennen nur die Quelle, je Quelle ein Listenpunkt (`div.marginalie` mit `ul.feldliste`, eine einzelne
+  Quelle bleibt `p.marginalie`); der Artikel trägt dann die Klasse `randlisten` (Ziffer in eigener Zeile). So in
+  № 01, 02, 03 und 06; № 05 hat Literaturangaben mit Zitat und Vorbehalt
 - Keine Trennpunkte im Fluss, kein Punkt am Ende eines Listenpunkts
 
 № 04 ist ein Dashboard: Der Prüfzettel steht dort nicht neben dem Titel, sondern im Abschnitt „Wie ist das gebaut?“.
