@@ -222,7 +222,7 @@ Jede Analyse erscheint in jeder Sprache der Seite. Struktur: ein Ordner pro Spra
 - Marke, Nummerierung, Akzentfarbe und Komposition sind in allen Sprachen identisch – nur Text wechselt.
 - Charts existieren pro Sprache (`001-titel.de.svg`, `001-title.en.svg`), erzeugt aus demselben Aufruf mit übersetzten Labels.
 - Jede Seite trägt `hreflang`-Links auf ihre Schwesterfassungen und den Sprachwechsel `de · en` in der Kopfzeile.
-- Die Wurzel `index.html` leitet nach Browsersprache weiter, Standard Englisch.
+- Die Wurzel `index.html` leitet fest auf `/de/index.html` (seit 23.12.2026, vorher Weiche nach Browsersprache: Googlebot meldet Englisch und rechnete die Wurzel samt ihren Links der englischen Startseite zu). Die Sprache wählt der Leser am Schalter `de · en`.
 - Neue Sprache: Ordner anlegen, Sprachkürzel in `index.html` (Wurzel) und in alle Sprachwechsel eintragen, Impressum/Datenschutz übersetzen (deutsche Fassung bleibt rechtlich maßgeblich).
 
 ## 8. Einspruch – die Rückkopplung als Designelement

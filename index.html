@@ -8,11 +8,8 @@
 <link rel="canonical" href="https://www.dissected.eu/de/index.html">
 <link rel="alternate" hreflang="de" href="https://www.dissected.eu/de/index.html">
 <link rel="alternate" hreflang="en" href="https://www.dissected.eu/en/index.html">
-<script>
-  // Sprachweiche: Browser auf Englisch -> /en/, sonst /de/
-  var ziel = (navigator.language || "de").toLowerCase().indexOf("en") === 0 ? "/en/index.html" : "/de/index.html";
-  location.replace(ziel);
-</script>
+<!-- Keine Sprachweiche nach Browsersprache: Googlebot meldet Englisch und landete damit auf /en/.
+     Die Wurzel leitet fest auf die deutsche Startseite, die Sprache wählt der Leser am Schalter de · en. -->
 <meta http-equiv="refresh" content="0; url=/de/index.html">
 </head>
 <body>
