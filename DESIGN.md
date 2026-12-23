@@ -110,10 +110,19 @@ und stand (bei einem Nachtrag davor nachtrag), rechts daten und methode. Ab 1000
 Markup: `div.analysekopf__daten.analysekopf__daten--spalten` mit zwei `dl.analysekopf__spalte`, die Punkte als
 `ul.feldliste`. Keine Trennpunkte im Fluss, kein Punkt am Ende eines Listenpunkts.
 
-Probe in № 06 (seit 23.12.2026, noch nicht in den anderen Artikeln): Der Kopf ist gekürzt (stand ohne „letzte Änderung“,
-das Datum zeigt die Kopfzeile; daten und methode auf zwei bis drei Punkte), und die Konfidenz steht als Skala:
-je Zeile der Name links und drei Quadrate rechts (hoch, mittel, niedrig), `ul.skala` mit `span.skala__wert`.
-Was keine Stufe ist (Lesart), bleibt ein Wort. Die Spalten dort: ab 1000 px 2 : 3, darunter 1 : 1.
+Probe in № 06 (seit 23.12.2026, noch nicht in den anderen Artikeln): Der Kopf als Prüfzettel. Er beantwortet vier
+Fragen, die einander ausschließen und zusammen alles abdecken: wie sicher (Ergebnis), maßstab (Verfahren), quellen
+(Grundlage), stand (Gültigkeit). Links wie sicher und maßstab, rechts quellen und stand; ab 1000 px 2 : 3, darunter
+1 : 1. Regeln:
+
+- Überschriften (`dt`) und Werte in der Akzentfarbe, Bezeichnungen grau
+- je Zeile der Name links und der Wert rechts (`ul.werte`, Wert als `span.wert`), einfache Wörter statt Fachwörter
+- wie sicher: drei Stufen als drei Quadrate (`span.skala__wert`): belegt, gestützt, Deutung; darunter die Legende
+  (`p.legende`). Quadrate bedeuten im Kopf nur das
+- maßstab und quellen: der Wert ist eine Anzahl
+- stand: drei Kalenderblätter in zeitlicher Folge (`ol.blaetter`): Vorgänger erschienen, dieser Stand, nächster
+  Messpunkt. Gefüllt heißt vergangen, offen heißt kommt noch. Ab 1000 px nebeneinander, darunter untereinander
+- Zeile über dem Titel ohne Trennpunkte (`p.meta.meta--formen`): zwischen den Angaben ein gelbes Quadrat von 5 px
 
 Randnotizen nennen nur die Quelle (Medium, Datum), je Quelle ein Listenpunkt (`ul.feldliste` in `div.marginalie`,
 am Artikel die Klasse `randlisten`). Dazu bleiben nur Originalzitate, die der Text nicht wörtlich hat, Vorbehalte zur

@@ -54,6 +54,11 @@
 /* Komposition B (zwei Kreise mit Verbindung) braucht unter dem Titel Platz */
 .analysekopf__farbe{padding-bottom:110px}
 .analysekopf__farbe .meta{position:relative;z-index:1}
+/* Seit v21 (23.12.2026, Wunsch des Autors: keine Trennpunkte mehr, sie wirken wie Standarddesign): die Angaben
+   über dem Titel trennt ein kleines Quadrat in Gelb, die Form der Listenpunkte in der Farbe des Kreises. Es hängt
+   am Ende des Felds, damit nach einem Zeilenumbruch keine Zeile mit einem Quadrat beginnt. Probe nur im Kopf von № 06. */
+.meta--formen{display:flex;flex-wrap:wrap;align-items:center;row-gap:2px}
+.meta--formen span:not(:last-child)::after{content:"";display:inline-block;width:5px;height:5px;background:var(--gelb);margin:0 12px 0 10px;vertical-align:.15em}
 /* Seit v18 (Wunsch des Autors): Angaben in zwei unabhängigen Spalten; lange Wörter trennen statt überlaufen.
    Seit v20 ab 1000 Pixel 2/5 zu 3/5, darunter halb und halb: die Skala braucht links rund 140 Pixel, sonst bricht
    sie um, und mit dem gekürzten Kopf ist 2/5 zu 3/5 niedriger als 1/3 zu 2/3 (gemessen bei 1440: 340 zu 360). */
@@ -68,14 +73,34 @@
 .feldliste li{position:relative;padding-left:14px}
 .feldliste li+li{margin-top:3px}
 .feldliste li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:currentColor}
-/* Seit v20: Konfidenz als Skala, Name links, drei Quadrate rechts; ein Wort statt Quadraten, wo es keine Stufe ist */
-.skala{margin:0;padding:0;list-style:none}
-.skala li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:8px}
-.skala li+li{margin-top:3px}
-.skala__wert{display:inline-flex;gap:3px;flex:none}
+/* Seit v22: Kopf als Prüfzettel. Überschriften und Werte in der Akzentfarbe, Bezeichnungen grau; je Zeile der Name
+   links und der Wert rechts. Quadrate bedeuten nur „wie sicher“. Probe nur in № 06. */
+.analysekopf__daten{--a:var(--akzent)}
+[data-theme="dark"] .analysekopf__daten{--a:color-mix(in srgb,var(--akzent) 60%,#fff)}
+.analysekopf__daten dt{color:var(--a);font-weight:700}
+.werte{margin:0;padding:0;list-style:none}
+.werte li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
+.werte li+li{margin-top:3px}
+.werte .wert{color:var(--a);font-weight:500;font-variant-numeric:tabular-nums}
+.skala__wert{display:inline-flex;gap:3px;color:var(--a)}
+.werte .skala__wert{margin-top:.62em}
 .skala__wert span{width:8px;height:8px;box-sizing:border-box;border:1.5px solid currentColor}
 .skala__wert span.an{background:currentColor}
-.skala__wort{flex:none;font-weight:400;color:var(--grau)}
+.legende{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px;letter-spacing:.04em;color:var(--grau-hell)}
+.legende>span{display:inline-flex;align-items:center;gap:5px}
+.legende .skala__wert{gap:2px}
+.legende .skala__wert span{width:6px;height:6px;border-width:1px}
+/* stand als drei Kalenderblätter: gefüllt = vergangen, offen = kommt noch. Schmal untereinander (Blatt links, Text
+   rechts), ab 1000 Pixel nebeneinander (Text unter dem Blatt). Die Grenze steht nur als min-width, damit bei
+   gebrochenen Breiten (999,3 Pixel) nicht beide Regeln ausfallen. */
+.blaetter{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.blaetter li{min-width:0;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px}
+.blaetter time{display:contents}
+.blaetter b{grid-row:1 / span 2;width:40px;height:40px;box-sizing:border-box;border:1.5px solid var(--a);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:var(--a);font-variant-numeric:tabular-nums}
+.blaetter .an b{background:var(--a);color:var(--weiss)}
+.blaetter i{font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--a);font-weight:500;align-self:end}
+.blaetter li>span{font-size:11px;line-height:1.3;color:var(--grau-hell);align-self:start}
+@media (min-width:1000px){.blaetter{flex-direction:row;gap:14px}.blaetter li{flex:1;display:flex;flex-direction:column;align-items:flex-start}.blaetter i{margin-top:5px;align-self:auto}.blaetter li>span{align-self:auto}}
 .marginalie .nr{display:block;margin:0 0 2px}
 .marginalie .feldliste li{padding-left:11px}
 .marginalie .feldliste li+li{margin-top:5px}
@@ -102,7 +127,7 @@
 
 <section class="analysekopf">
   <div class="analysekopf__farbe">
-    <p class="meta">№ 06 · sport · fußball · 23.12.2026</p>
+    <p class="meta meta--formen"><span>№ 06</span><span>sport</span><span>fußball</span><span>23.12.2026</span></p>
     <h1 class="titel titel--artikel">Der Rückkauf</h1>
     <!-- Bild zu № 06, wie im Plakat der Startseite: zwei Kreise, der große angeschnitten, der kleine kehrt zurück; die Verbindung trägt im Entwurf den Vermerk. -->
     <span class="form form--kreis gelb" style="width:180px;height:180px;top:-70px;right:-40px"></span>
@@ -112,13 +137,12 @@
   </div>
   <div class="analysekopf__daten">
     <dl class="analysekopf__spalte">
-      <div><dt>nachtrag</dt><dd>zu <a href="001-der-fall-des-infantino.html">№ 01 „Der Fall (des) Infantino“</a> vom 28.08.2026</dd></div>
-      <div><dt>konfidenz</dt><dd class="konfidenz"><ul class="skala"><li><span>Chronologie</span><span class="skala__wert" role="img" aria-label="hoch" title="hoch"><span class="an"></span><span class="an"></span><span class="an"></span></span></li><li><span>Stimmenzählung</span><span class="skala__wert" role="img" aria-label="mittel" title="mittel"><span class="an"></span><span class="an"></span><span></span></span></li><li><span>Leaks</span><span class="skala__wert" role="img" aria-label="mittel" title="mittel"><span class="an"></span><span class="an"></span><span></span></span></li><li><span>Präzedenzfälle</span><span class="skala__wort">Lesart</span></li></ul></dd></div>
-      <div><dt>stand</dt><dd>nächster Messpunkt: 18.02.2027</dd></div>
+      <div><dt>wie sicher</dt><dd><ul class="werte"><li><span>Ablauf</span><span class="skala__wert" role="img" aria-label="belegt" title="belegt"><span class="an"></span><span class="an"></span><span class="an"></span></span></li><li><span>Mehrheit</span><span class="skala__wert" role="img" aria-label="gestützt" title="gestützt"><span class="an"></span><span class="an"></span><span></span></span></li><li><span>Interne Papiere</span><span class="skala__wert" role="img" aria-label="gestützt" title="gestützt"><span class="an"></span><span class="an"></span><span></span></span></li><li><span>Vergleich</span><span class="skala__wert" role="img" aria-label="Deutung" title="Deutung"><span class="an"></span><span></span><span></span></span></li></ul><p class="legende"><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span class="an"></span><span class="an"></span></span>belegt</span><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span class="an"></span><span></span></span>gestützt</span><span><span class="skala__wert" aria-hidden="true"><span class="an"></span><span></span><span></span></span>Deutung</span></p></dd></div>
+      <div><dt>maßstab</dt><dd><ul class="werte"><li><span>Bedingungen aus №&nbsp;01</span><span class="wert">4</span></li><li><span>frühere Fälle im Vergleich</span><span class="wert">7</span></li></ul></dd></div>
     </dl>
     <dl class="analysekopf__spalte">
-      <div><dt>daten</dt><dd><ul class="feldliste"><li>drei FIFA-Mitteilungen, sechs Agenturen, acht Medien</li><li>ein Gerichtsbeschluss (Manhattan, 12.11.2026)</li><li>Zeitraum: 28.07. bis 22.12.2026</li></ul></dd></div>
-      <div><dt>methode</dt><dd><ul class="feldliste"><li>Maßstab: die vier Widerlegungsbedingungen aus № 01</li><li>Vergleich: sieben Präzedenzfälle nach vier Merkmalen</li></ul></dd></div>
+      <div><dt>quellen</dt><dd><ul class="werte"><li><span>FIFA-Mitteilungen</span><span class="wert">3</span></li><li><span>Agenturen</span><span class="wert">6</span></li><li><span>Medien</span><span class="wert">8</span></li><li><span>Gerichtsbeschluss</span><span class="wert">1</span></li></ul></dd></div>
+      <div><dt>stand</dt><dd><ol class="blaetter"><li class="an"><time datetime="2026-08-28"><b>28</b><i>aug 26</i></time><span><a href="001-der-fall-des-infantino.html" title="Der Fall (des) Infantino">№&nbsp;01</a> erschienen</span></li><li class="an"><time datetime="2026-12-23"><b>23</b><i>dez 26</i></time><span>№&nbsp;06, dieser Stand</span></li><li><time datetime="2027-02-18"><b>18</b><i>feb 27</i></time><span>nächster Messpunkt</span></li></ol></dd></div>
     </dl>
   </div>
 </section>
