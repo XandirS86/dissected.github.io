@@ -215,18 +215,6 @@ Schwarze Balken, Quadrate und Linien der Plakate und Köpfe werden weiß, weiße
 das Schalter-Skript tauscht die Quelle. Bilder ohne Zwilling liegen auf weißen Kacheln. Neue Grafik: `dunkel.py` laufen lassen, Attribut setzen.
 Das Dashboard № 04 hat ein eigenes dunkles Farbsystem (Etappe 3).
 
-### Alltagsgrau (seit 22.11.2026)
+### Alltagsgrau (22.11. bis 23.12.2026, entfernt)
 
-Die dritte Laune. Sie kommt nicht von allein, sondern vom Stillhalten: Liegt die Maus auf der Seite und bleibt sie ohne Regung
-(Maus, Scrollen, Tippen, Taste; am Handy zählt die Zeit seit der letzten Berührung), lässt `graupel.js` nach 15 Sekunden (Startseite, Archiv) oder 90 Sekunden (alle anderen Seiten, vor allem Artikel) langsam einen
-Graupelschauer aufziehen, in Stufen und sehr allmählich über gut vierzig Sekunden: erst einzelne Körner (nach zehn Sekunden `data-wetter="grau"`
-auf `<html>`), dann wird der Graupel dicht, zuletzt erscheint das Schild.
-Liegt die Maus nicht auf der Seite oder hat das Fenster keinen Fokus, gibt es keinen Schauer. Die Seite selbst bleibt, wie sie ist: Der Grauschleier (Farbe und Kontrast weg, Hell dunkler, Dunkel heller) wurde am 22.11.2026 mittags
-wieder entfernt (Nutzerentscheidung). Eine Decke (`.graupel`) trägt nur noch den Graupel und fängt Klicks ab.
-Graupel zieht im 45-Grad-Winkel über den Bildschirm, der Knopf gleitet in die Mitte, die Beschriftung heißt „laune: alltagsgrau“
-(englisch „mood: everyday grey“), in der Mitte steht „graupelschauer. mag ja keiner.“ Die erste Regung blendet alles in 0,8 Sekunden
-wieder aus, die Seite kehrt in ihre Laune zurück. Zweiter Weg hinein: den Schalter innerhalb von 3,5 Sekunden dreimal umlegen
-(dann zieht der Schauer zügig in 2,5 Sekunden auf, und 3,5 Sekunden lang zählt keine Regung). Gespeichert wird nichts, die Farbwerte der Seite und die gewählte Laune (`modus`)
-bleiben unberührt. Mit „weniger Bewegung“ im System gibt es keinen Schauer aus der Ruhe, nur den Weg über die drei Klicks, ohne Animation.
-Aussehen in `styles.css` (Block „Alltagsgrau“), Wartezeiten und Auslöser in `graupel.js`; eingebunden auf jeder Seite mit Schalter,
-direkt nach dem Zähler.
+Der Graupelschauer beim Stillhalten ist auf Wunsch des Autors ersatzlos entfernt (Skript, Stilblock, Einbindung auf allen Seiten).
