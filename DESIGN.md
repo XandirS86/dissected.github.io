@@ -42,14 +42,17 @@ Die beiden anderen Primärfarben erscheinen nur in den Formen des Kopfes.
 - **Jost** (Google Fonts, offene Futura-Nachfolgerin). Gewichte 400 / 500 / 700. Nichts anderes.
 - Titel: 700, Versalien, `line-height .95`, `letter-spacing -.01em`, max. 14 Zeichen breit.
 - Meta, Navigation, Kapitel, Tabellenköpfe: 12–13 px, Kleinschreibung, `letter-spacing .2em`.
-- Lesetext: 17 px, 400, `line-height 1.7`, Zeilenmaß 64 Zeichen, normale Rechtschreibung.
+- Lesetext: 17 px, 400, `line-height 1.7`, normale Rechtschreibung. Im Artikel füllt er sein Rasterfeld
+  (750 px, in Jost 90 bis 96 Zeichen je Zeile). Textseiten ohne Randspalte bleiben bei `--mass` (64ch, in Jost rund 80 Zeichen).
 - Zahlen: immer `tabular-nums`.
 - Untertitel und Bildunterschriften in normaler Rechtschreibung – Kleinschreibung nur für Labels.
 
 ### Raster
 - Seitenbreite 1120 px, Seitenrand 40 px, Grundmodul 40 px.
 - Startseite: Plakat 3 : 2 (Text : Komposition), Vorgänger 1 : 1 : 1.
-- Artikel: Lesekörper 3 : 1 (Text : Marginalie). Analysekopf 1 : 1.
+- Artikel: Lesekörper 3 : 1 (Text : Marginalie). Analysekopf 1 : 1. Seit 23.12.2026 füllen Text, Grafiken und Einspruch
+  das Textfeld bis zur Kante (ein Maß statt zwei: vorher endete der Text bei 64ch, 97 px vor der Rasterkante).
+  Grafiken wachsen per `width:100%` mit, auch über die Breite ihres `width`-Attributs hinaus.
 - Archiv: 1 : 3 (Filter : Liste).
 - Linien: 3 px für Strukturkanten (unter Kopfzeile, unter Plakat, über Fußzeile),
   1 px für Innenkanten, `#ddd` für Tabellenzeilen.

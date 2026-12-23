@@ -20,7 +20,7 @@
   --linie:#111111;
 
   --schrift:'Jost',system-ui,sans-serif;
-  --mass:64ch;          /* Zeilenmaß Lesetext */
+  --mass:64ch;          /* Zeilenmaß der Textseiten ohne Randspalte; Artikel füllen seit 23.12.2026 ihr Rasterfeld */
   --raster:40px;        /* Grundmodul */
   --rand:40px;
   --breite:1120px;
@@ -322,3 +322,9 @@ tr.hervor td{font-weight:500}
 .marginalie .feldliste li{padding-left:11px}
 .marginalie .feldliste li+li{margin-top:5px}
 .marginalie .feldliste li::before{width:4px;height:4px;top:.66em;opacity:.55}
+
+/* --- Lesetext füllt sein Rasterfeld (seit 23.12.2026) ----
+   Text, Grafiken und Einspruch enden an derselben Kante: am Feld 3 von 3 : 1.
+   Vorher endete der Text bei 64ch und ließ im Feld einen Reststreifen von 97 px. */
+.artikel__text,.einspruch__kopf,.einspruch__liste{max-width:none}
+.artikel__text figure img{width:100%}
