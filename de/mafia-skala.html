@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Mafia-Skala: FIFA, UEFA und IOC im Vergleich | dissected</title>
+<meta name="description" content="Die Mafia-Skala misst, wie geschlossen ein Sportverband regiert wird: fünf Merkmale, 100 Punkte, neun Verbände. FIFA 85, UEFA 46, IOC 47. Methode und Werte.">
+<meta name="robots" content="max-image-preview:large">
+<script>(function(){var m=null;try{m=localStorage.getItem('modus')}catch(e){}if(m!=='hell'){document.documentElement.setAttribute('data-theme','dark')}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../rubriken.css">
+<style>
+/* Seite zur Mafia-Skala: Nachschlageseite im Zeilenmaß der Textseiten; nur die Wertetabelle darf breiter laufen. */
+.skala{padding:48px 0 80px}
+.skala > *{max-width:var(--mass)}
+.skala h1{font-size:clamp(26px,4vw,44px);font-weight:700;text-transform:lowercase;line-height:1.05;letter-spacing:-.01em;margin:0 0 18px}
+.skala h2{font-size:12px;letter-spacing:.2em;text-transform:lowercase;font-weight:700;margin:3.2em 0 1em}
+.skala p{margin:0 0 1.2em}
+.skala p a,.skala li a,.skala dd a{border-bottom:1px solid currentColor;padding-bottom:1px}
+.skala .eckdaten{display:grid;grid-template-columns:max-content 1fr;column-gap:20px;row-gap:4px;margin:0 0 8px;font-size:14px}
+.skala .eckdaten dt{font-size:11px;letter-spacing:.15em;text-transform:lowercase;color:var(--grau);padding-top:3px}
+.skala .eckdaten dd{margin:0}
+.skala .rollbar{overflow-x:auto;margin:0 0 1.2em}
+@media (max-width:560px){.skala .werte th,.skala .werte td{padding-right:7px}.skala .werte td:last-child,.skala .werte th:last-child{padding-right:0}}
+.skala th{text-transform:none}
+.skala td small{display:block;font-size:12px;color:var(--grau);letter-spacing:.02em}
+.skala .formel{font-variant-numeric:tabular-nums;font-weight:500}
+.skala figure{margin:0 0 1.6em}
+.skala figure img{width:100%;height:auto;display:block}
+.skala .feldliste{margin:0 0 1.2em}
+.skala .feldliste li+li{margin-top:.5em}
+.skala .zitat{border-left:2px solid var(--gelb);padding:2px 0 2px 16px}
+</style>
+<!-- seo -->
+<link rel="canonical" href="https://www.dissected.eu/de/mafia-skala.html">
+<link rel="alternate" hreflang="de" href="https://www.dissected.eu/de/mafia-skala.html">
+<link rel="alternate" hreflang="x-default" href="https://www.dissected.eu/de/mafia-skala.html">
+<link rel="alternate" type="application/rss+xml" title="a xandir, dissected (de)" href="https://www.dissected.eu/de/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="a xandir, dissected">
+<meta property="og:locale" content="de_DE">
+<meta property="og:url" content="https://www.dissected.eu/de/mafia-skala.html">
+<meta property="og:title" content="Mafia-Skala für Sportverbände">
+<meta property="og:description" content="Die Mafia-Skala misst, wie geschlossen ein Sportverband regiert wird: fünf Merkmale, 100 Punkte, neun Verbände. FIFA 85, UEFA 46, IOC 47. Methode und Werte.">
+<meta property="og:image" content="https://www.dissected.eu/og/dissected.de.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="a xandir, dissected – analysen zu sport, gesellschaft und welt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.dissected.eu/og/dissected.de.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Mafia-Skala für Sportverbände", "description": "Die Mafia-Skala misst, wie geschlossen ein Sportverband regiert wird: fünf Merkmale, 100 Punkte, neun Verbände. FIFA 85, UEFA 46, IOC 47. Methode und Werte.", "url": "https://www.dissected.eu/de/mafia-skala.html", "inLanguage": "de", "datePublished": "2026-08-28", "dateModified": "2026-12-23", "temporalCoverage": "2026-08-28", "keywords": "Mafia-Skala, FIFA, UEFA, IOC, IBA, Sportverbände, Governance, Patronage", "variableMeasured": ["K1 Patronage statt Regeln", "K2 Gekaperte Kontrollinstanzen", "K3 Omertà / Informalität", "K4 Ausschaltung von Konkurrenten", "K5 Legale Fassade", "Punktzahl (gewichtete Summe, 0 bis 100)"], "about": [{"@type": "Organization", "name": "FIFA", "sameAs": ["https://de.wikipedia.org/wiki/FIFA", "https://www.wikidata.org/wiki/Q253414"]}, {"@type": "Organization", "name": "UEFA", "sameAs": ["https://de.wikipedia.org/wiki/UEFA", "https://www.wikidata.org/wiki/Q35572"]}], "isBasedOn": "https://www.dissected.eu/de/analysen/001-der-fall-des-infantino.html", "citation": ["Diego Gambetta: The Sicilian Mafia. The Business of Private Protection, 1993", "Letizia Paoli: Mafia Brotherhoods. Organized Crime, Italian Style, 2003"], "isAccessibleForFree": true, "creator": {"@type": "Person", "name": "a xandir", "url": "https://www.dissected.eu/de/ueber.html"}, "publisher": {"@type": "Person", "name": "a xandir", "url": "https://www.dissected.eu/de/ueber.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "a xandir, dissected", "item": "https://www.dissected.eu/de/index.html"}, {"@type": "ListItem", "position": 2, "name": "fußballverbände: fifa, uefa, dfb", "item": "https://www.dissected.eu/de/fussballverbaende.html"}, {"@type": "ListItem", "position": 3, "name": "mafia-skala für sportverbände", "item": "https://www.dissected.eu/de/mafia-skala.html"}]}</script>
+<!-- /seo -->
+<script data-goatcounter="https://xandir.goatcounter.com/count" async src="/zaehler.js"></script>
+</head>
+<body>
+<div class="seite">
+<header class="kopfzeile">
+  <a class="marke" href="../de/index.html"><span class="marke__verb">a xandir,</span> dissected</a>
+  <nav>
+    <a href="../de/archiv.html">archiv</a>
+    <a href="../de/ueber.html">über</a>
+    <a href="../de/feed.xml">rss</a>
+    <span class="sprache"><span aria-current="true">de</span> · <a href="../en/index.html" lang="en">en</a></span>
+    <button class="modus" type="button" role="switch" aria-checked="false" aria-label="Dunkelmodus"><span class="modus__knopf"></span></button>
+  </nav>
+</header>
+
+<main class="skala">
+  <h1>mafia-skala für sportverbände</h1>
+  <p>Die Mafia-Skala misst, wie weit in einem Sportverband persönliche Netzwerke an die Stelle der Regeln getreten sind. Fünf Merkmale aus der Mafia-Forschung, je 0 bis 100 Punkte, gewichtet zu einer Zahl. Gemessen wird die Bauart der Herrschaft, nicht begangenes Unrecht.</p>
+
+  <dl class="eckdaten">
+    <dt>stand</dt><dd>28.08.2026, eine Fortschreibung vom 23.12.2026</dd>
+    <dt>umfang</dt><dd>neun Verbände: FIFA, ihre sechs Konföderationen und zwei Vergleichsfälle außerhalb des Fußballs</dd>
+    <dt>herleitung</dt><dd><a href="analysen/001-der-fall-des-infantino.html">№&nbsp;01, Der Fall (des) Infantino</a></dd>
+  </dl>
+
+  <h2>die fünf merkmale</h2>
+  <p>Das Raster folgt der soziologischen Mafia-Forschung von Diego Gambetta und Letizia Paoli. Gewalt gehört nicht dazu. Gewichtet ist jedes Merkmal danach, wie viel es für das Herrschaftssystem trägt.</p>
+  <div class="rollbar">
+  <table>
+    <thead><tr><th>kürzel</th><th>merkmal</th><th class="zahl">gewicht</th></tr></thead>
+    <tbody>
+      <tr><td>K1</td><td>Patronage statt Regeln<small>Wer Posten und Geld verteilt, bekommt dafür Loyalität</small></td><td class="zahl">30 %</td></tr>
+      <tr><td>K2</td><td>Gekaperte Kontrollinstanzen<small>Aufsicht und Ethikgremien gibt es weiter, sie bekommen die heiklen Fälle nur nicht mehr zu sehen</small></td><td class="zahl">25 %</td></tr>
+      <tr><td>K3</td><td>Omertà / Informalität<small>Entschieden wird im kleinen Kreis und ohne Protokoll und wer dazugehört, schweigt</small></td><td class="zahl">15 %</td></tr>
+      <tr><td>K4</td><td>Ausschaltung von Konkurrenten<small>Gegenkandidaten werden schon vor der Wahl aussortiert, etwa über Zulassung oder Ethiksperren</small></td><td class="zahl">10 %</td></tr>
+      <tr><td>K5</td><td>Legale Fassade<small>Jeder einzelne Schritt ist rechtlich sauber, deshalb kommt das Strafrecht an das Ganze nicht heran</small></td><td class="zahl">20 %</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>die rechnung</h2>
+  <p>Jeder Verband erhält je Merkmal einen Wert von 0 (Merkmal nicht erkennbar) bis 100 (vollständig ausgeprägt). Die Punktzahl ist die gewichtete Summe:</p>
+  <p class="formel">Punktzahl = 0,30 × K1 + 0,25 × K2 + 0,15 × K3 + 0,10 × K4 + 0,20 × K5</p>
+  <p>Am Beispiel der FIFA: 0,30 × 95 + 0,25 × 85 + 0,15 × 80 + 0,10 × 45 + 0,20 × 95 = 85,25, gerundet 85.</p>
+
+  <h2>die werte</h2>
+  <figure>
+    <img src="../charts/001-skala.de.svg" data-dunkel="../charts/001-skala.de.dunkel.svg" alt="Balkendiagramm: Neun Verbände auf der Mafia-Skala. FIFA führt mit 85 Punkten, UEFA liegt mit 46 am unteren Ende." width="614" height="346">
+    <figcaption>Neun Verbände auf der Mafia-Skala, Stand 28.08.2026</figcaption>
+  </figure>
+  <div class="rollbar">
+  <table class="werte">
+    <thead><tr><th>verband</th><th class="zahl">K1</th><th class="zahl">K2</th><th class="zahl">K3</th><th class="zahl">K4</th><th class="zahl">K5</th><th class="zahl">punkte</th></tr></thead>
+    <tbody>
+      <tr class="hervor"><td>FIFA<small>Weltverband</small></td><td class="zahl">95</td><td class="zahl">85</td><td class="zahl">80</td><td class="zahl">45</td><td class="zahl">95</td><td class="zahl">85</td></tr>
+      <tr><td>AFC<small>Asien</small></td><td class="zahl">80</td><td class="zahl">75</td><td class="zahl">80</td><td class="zahl">65</td><td class="zahl">85</td><td class="zahl">78</td></tr>
+      <tr><td>IBA<small>Boxen, Vergleichsfall</small></td><td class="zahl">90</td><td class="zahl">90</td><td class="zahl">85</td><td class="zahl">95</td><td class="zahl">30</td><td class="zahl">78</td></tr>
+      <tr><td>CAF<small>Afrika</small></td><td class="zahl">85</td><td class="zahl">75</td><td class="zahl">70</td><td class="zahl">70</td><td class="zahl">60</td><td class="zahl">74</td></tr>
+      <tr><td>CONMEBOL<small>Südamerika</small></td><td class="zahl">80</td><td class="zahl">65</td><td class="zahl">70</td><td class="zahl">60</td><td class="zahl">60</td><td class="zahl">69</td></tr>
+      <tr><td>CONCACAF<small>Nord- und Mittelamerika, Karibik</small></td><td class="zahl">60</td><td class="zahl">55</td><td class="zahl">50</td><td class="zahl">45</td><td class="zahl">70</td><td class="zahl">58</td></tr>
+      <tr><td>OFC<small>Ozeanien</small></td><td class="zahl">60</td><td class="zahl">50</td><td class="zahl">55</td><td class="zahl">40</td><td class="zahl">55</td><td class="zahl">54</td></tr>
+      <tr><td>IOC<small>Olympia, Vergleichsfall</small></td><td class="zahl">45</td><td class="zahl">40</td><td class="zahl">55</td><td class="zahl">40</td><td class="zahl">55</td><td class="zahl">47</td></tr>
+      <tr><td>UEFA<small>Europa</small></td><td class="zahl">45</td><td class="zahl">50</td><td class="zahl">40</td><td class="zahl">35</td><td class="zahl">50</td><td class="zahl">46</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Die Werte fallen in drei Zonen:</p>
+  <ul class="feldliste">
+    <li>über 70 Punkte, geschlossene Systeme: FIFA, AFC, IBA, CAF</li>
+    <li>50 bis 70 Punkte, teilreformiert: CONMEBOL, CONCACAF, OFC</li>
+    <li>unter 50 Punkte, Regeln und Widerspruch greifen: IOC, UEFA</li>
+  </ul>
+
+  <h2>was die skala misst und was nicht</h2>
+  <ul class="feldliste">
+    <li>Gemessen wird die strukturelle Geschlossenheit eines Herrschaftsmusters, nicht begangenes Unrecht und nicht Strafbarkeit</li>
+    <li>Die FIFA führt ohne ein einziges Strafurteil. Verbände, deren Fassade vor Gericht fiel und die danach Aufsicht verordnet bekamen, stehen niedriger</li>
+    <li>Alle Werte sind begründete Einschätzungen des Autors auf Basis öffentlich dokumentierter Vorgänge, keine Messungen</li>
+    <li>Ungeprüfte Vorwürfe und eingestellte Verfahren gehen abgeschwächt ein, strafrechtlich festgestellte Sachverhalte voll</li>
+    <li>Belastbar sind Zonen und Rangfolge. Die Einzelwerte haben eine Unschärfe von ±10 Punkten</li>
+    <li>Die Gewichte sind aus dem Befund abgeleitet und insofern nicht unabhängig. Mit gleichen Gewichten bleibt die Rangfolge, die Abstände schrumpfen (FIFA 80, AFC 77)</li>
+    <li>Widerlegt wäre das Raster, wenn Kontrollorgane unabhängig besetzt würden, Wahlen Gegenkandidaten hätten, Entscheidungen protokolliert und Ausschüttungen entkoppelt wären</li>
+  </ul>
+
+  <h2>fortschreibung</h2>
+  <ul class="feldliste">
+    <li>28.08.2026: erste Veröffentlichung in <a href="analysen/001-der-fall-des-infantino.html">№&nbsp;01</a> mit neun Verbänden</li>
+    <li>23.12.2026: <a href="analysen/006-der-rueckkauf.html">№&nbsp;06</a> (im Entwurf) setzt K4 der FIFA von 45 auf 55. Mit den Gewichten oben ergibt das 86 statt 85 Punkte. Tabelle und Grafik zeigen den Stand vom 28.08.2026</li>
+  </ul>
+
+  <h2>quellen</h2>
+  <ul class="feldliste">
+    <li>Diego Gambetta: The Sicilian Mafia. The Business of Private Protection, 1993</li>
+    <li>Letizia Paoli: Mafia Brotherhoods. Organized Crime, Italian Style, 2003</li>
+    <li>Belege zu den einzelnen Verbänden: am Rand und unter „methodik und quellen“ in <a href="analysen/001-der-fall-des-infantino.html">№&nbsp;01</a></li>
+  </ul>
+
+  <h2>zitieren</h2>
+  <p class="zitat">a xandir: Mafia-Skala für Sportverbände. dissected.eu, Stand 28.08.2026. https://www.dissected.eu/de/mafia-skala.html</p>
+  <p>Mehr zu den Verbänden: <a href="fussballverbaende.html">Fußballverbände: FIFA, UEFA, DFB</a></p>
+</main>
+
+<footer class="fusszeile">
+  <div><a href="../de/impressum.html">impressum</a><a href="../de/datenschutz.html">datenschutz</a></div>
+  <div class="motto">keine werbung, kekse, abofalle. ein hobby, das sich für eine publikation hält.</div>
+</footer>
+</div>
+<script>(function(){var r=document.documentElement;function bilder(){var d=r.getAttribute('data-theme')==='dark';document.querySelectorAll('img[data-dunkel]').forEach(function(i){if(!i.dataset.hell){i.dataset.hell=i.getAttribute('src')}var q=d?i.dataset.dunkel:i.dataset.hell;if(i.getAttribute('src')!==q){i.src=q}})}bilder();var b=document.querySelector('.modus');if(!b)return;function s(){b.setAttribute('aria-checked',String(r.getAttribute('data-theme')==='dark'))}s();b.addEventListener('click',function(){var d=r.getAttribute('data-theme')==='dark';if(d){r.removeAttribute('data-theme')}else{r.setAttribute('data-theme','dark')}try{localStorage.setItem('modus',d?'hell':'dunkel')}catch(e){}s();bilder()})})();</script>
+</body>
+</html>

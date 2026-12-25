@@ -224,6 +224,16 @@ selbst. Die englischen Fassungen verlinken seit 25.12.2026 auf die deutsche Seit
 „football“ im Kopf von no. 01 und no. 03 (`hreflang="de"`, `title` mit „in German“) und die Kachel „topic · in german“
 auf der englischen Startseite.
 
+Seite zur Mafia-Skala (seit 25.12.2026): `de/mafia-skala.html` ist die Nachschlageseite zum Raster aus № 01: fünf
+Merkmale mit Gewicht, die Rechnung, die Grafik aus № 01 (`charts/001-skala.de.svg`) und eine Tabelle mit den Einzelwerten
+K1 bis K5 aller neun Verbände, dazu Grenzen, Fortschreibung, Quellen und ein Zitiervorschlag. Sie ist als `Dataset`
+ausgezeichnet und nur deutsch. Die Zahlen stammen aus der Datenbasis des Autors (Excel, nicht im Repo) und stehen auf dem
+Stand von № 01 (28.08.2026); spätere Änderungen stehen unter „fortschreibung“ und nicht in der Tabelle. Ändert eine
+Analyse einen Wert: Zeile unter „fortschreibung“ ergänzen, `dateModified` im JSON-LD mitziehen und entscheiden, ob Tabelle,
+Grafik, Beschreibung und der Einstieg der Themenseite („85“, „46“) auf den neuen Stand gehen. Verlinkt ist die Seite aus
+der Unterschrift von Abb. 3 in № 01, aus № 06 (erste Nennung der fünf Merkmale, Regel `SKALA_ANKER` im Bauskript) und aus
+dem Einstieg der Themenseite; sie selbst verweist auf № 01, № 06 und die Themenseite.
+
 ---
 
 ## 7. Sprachen
