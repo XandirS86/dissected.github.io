@@ -216,10 +216,13 @@ vorkommt. Die erste ist `de/fussballverbaende.html` (FIFA, UEFA, DFB): Titel, dr
 eine Spalte im Raster des Archivs. Jede Zeile sagt, was die Analyse zu genau diesem Verband enthält; eine Analyse darf in
 mehreren Spalten stehen. Verlinkt ist die Seite vom Themenwort „fußball“ in der Zeile über dem Titel von № 01, 03 und 06
 (in № 06 über `THEMENSEITE` im Bauskript; Stil `.analysekopf__farbe .meta a` in `styles.css`) und vom Eintrag „thema“ in
-der Rubrik sport des Archivs. Erscheint eine neue Analyse zu einem der Verbände: Eintrag in der passenden Spalte ergänzen,
+der Rubrik sport des Archivs. Seit 25.12.2026 steht derselbe Eintrag als letzte Kachel in der Rubrik sport beider
+Startseiten; er zählt bei der Grenze von drei Kacheln je Rubrik nicht mit. Erscheint eine neue Analyse zu einem der Verbände: Eintrag in der passenden Spalte ergänzen,
 die Zahl im Einstieg („Drei Analysen“), die Beschreibung und die Liste im JSON-LD (`mainEntity`) mitziehen und das
 Themenwort im Kopf der neuen Analyse verlinken. Die Seite gibt es nur deutsch; `hreflang` de und x-default zeigen auf sie
-selbst, die englischen Fassungen verlinken sie nicht.
+selbst. Die englischen Fassungen verlinken seit 25.12.2026 auf die deutsche Seite und sagen das dazu: das Themenwort
+„football“ im Kopf von no. 01 und no. 03 (`hreflang="de"`, `title` mit „in German“) und die Kachel „topic · in german“
+auf der englischen Startseite.
 
 ---
 
