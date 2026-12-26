@@ -101,7 +101,7 @@ in einfachen Wörtern statt Fachwörtern.
 
 | Frage      | englisch     | Feld im Entwurf  | Inhalt                                                            |
 |------------|--------------|------------------|-------------------------------------------------------------------|
-| wie sicher | how certain  | konfidenz        | Aussagen mit Stufe: belegt, gestützt, Deutung                     |
+| wie sicher | how certain  | konfidenz        | Aussagen: belegt oder gestützt (Stufe), hergeleitet (eigene Art)  |
 | maßstab    | yardstick    | methode          | woran gemessen wird; der Wert ist eine Anzahl                     |
 | quellen    | sources      | daten            | worauf sich der Text stützt, nach Art; der Wert ist eine Anzahl   |
 | stand      | status       | stand, nachtrag  | Kalenderblätter in zeitlicher Folge                               |
@@ -121,9 +121,12 @@ Regeln (Klassen in `styles.css`, Abschnitt „Kopf als Prüfzettel“):
 - der Name nennt die Aussage, die bewertet oder gezählt wird, mit konkreten Namen statt Oberbegriffen („Stimmen für
   Infantino“ statt „Mehrheit“, „Vergleich mit Mafia und IOC“ statt „Vergleich“). Prüfstein: Versteht die Zeile, wer
   den Artikel nicht kennt? Verständlichkeit geht vor Kopfhöhe
-- wie sicher: drei Stufen als drei Quadrate (`span.skala__wert`): belegt 3, gestützt 2, Deutung 1 (englisch
-  documented, supported, interpretation); darunter die Legende (`p.skala__legende`). Quadrate bedeuten im Kopf nur das.
-  Die früheren Stufen heißen jetzt so: hoch = belegt, mittel = gestützt, Lesart = Deutung
+- wie sicher: zwei Stufen auf drei Quadraten (`span.skala__wert`): belegt 3, gestützt 2 (englisch documented,
+  supported). Sie sagen, wie gut die Quellen eine Tatsache tragen. Was der Autor aus den Fakten ableitet (Wertung,
+  Schätzung, Schluss, Vergleich), ist keine Stufe darunter, sondern eine andere Art von Aussage: hergeleitet
+  (englisch inferred), mit eigenem Zeichen, einer Raute (`span.skala__zeichen`). Darunter die Legende
+  (`p.skala__legende`). Quadrate bedeuten im Kopf nur das. Die früheren Namen: hoch = belegt, mittel = gestützt,
+  Lesart und Deutung (bis 26.12.2026 als ein Quadrat von dreien) = hergeleitet
 - maßstab und quellen: der Wert ist eine Anzahl. Gezählt wird, was die Seite selbst nennt; was sie nicht hergibt,
   bleibt aus dem Kopf und steht unter „methodik und quellen“
 - stand: Kalenderblätter in zeitlicher Folge (`ol.blaetter`), gefüllt (`li.an`) heißt vergangen, offen heißt kommt

@@ -383,7 +383,7 @@ tr.hervor td{font-weight:500}
 .werte li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
 .werte li+li{margin-top:3px}
 .werte .wert{color:var(--a);font-weight:500;font-variant-numeric:tabular-nums}
-/* wie sicher: drei Quadrate je Aussage (belegt 3, gestützt 2, Deutung 1), darunter die Legende.
+/* wie sicher: Quadrate je Aussage (belegt 3 von 3, gestützt 2 von 3), darunter die Legende. Hergeleitetes hat ein eigenes Zeichen, siehe .skala__zeichen.
    Die Legende heißt skala__legende, weil № 04 die Klasse legende für die Legende seiner Diagramme belegt und per
    Skript füllt; .analysekopf__daten .legende bleibt als zweiter Name für № 06 und ältere Bauskripte. */
 .skala__wert{display:inline-flex;gap:3px;color:var(--a)}
@@ -394,6 +394,14 @@ tr.hervor td{font-weight:500}
 :is(.skala__legende,.analysekopf__daten .legende)>span{display:inline-flex;align-items:center;gap:5px}
 :is(.skala__legende,.analysekopf__daten .legende) .skala__wert{gap:2px}
 :is(.skala__legende,.analysekopf__daten .legende) .skala__wert span{width:6px;height:6px;border-width:1px}
+/* hergeleitet (seit 26.12.2026): was der Autor aus den Fakten ableitet (Wertung, Schätzung, Schluss, Vergleich).
+   Keine Stufe unter „gestützt“, sondern eine andere Art von Aussage, deshalb ein eigenes Zeichen statt eines
+   Quadrats von dreien. Bis 26.12.2026 hieß das „Deutung“ und stand als ein Quadrat. */
+.skala__zeichen{display:inline-block;position:relative;width:30px;height:8px;color:var(--a)}
+.skala__zeichen::before{content:"";position:absolute;left:1.5px;top:.5px;border:3.5px solid currentColor;transform:rotate(45deg)}
+.werte .skala__zeichen{margin-top:.62em}
+:is(.skala__legende,.analysekopf__daten .legende) .skala__zeichen{width:8px;height:6px}
+:is(.skala__legende,.analysekopf__daten .legende) .skala__zeichen::before{left:1.2px;top:.2px;border-width:2.8px}
 /* stand als Kalenderblätter in zeitlicher Folge: gefüllt = vergangen, offen = kommt noch. Unter 1100 px untereinander
    (Blatt links, Text rechts), ab 1100 px nebeneinander (Text unter dem Blatt).
    Die Grenze steht nur als min-width, damit bei gebrochenen Breiten (1099,3 px) nicht beide Regeln ausfallen. */
