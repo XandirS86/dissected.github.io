@@ -383,7 +383,7 @@ tr.hervor td{font-weight:500}
 .werte li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:start}
 .werte li+li{margin-top:3px}
 .werte .wert{color:var(--a);font-weight:500;font-variant-numeric:tabular-nums}
-/* wie sicher: Quadrate je Aussage (belegt 3 von 3, gestützt 2 von 3), darunter die Legende. Hergeleitetes hat ein eigenes Zeichen, siehe .skala__zeichen.
+/* wie sicher: Quadrate je Aussage (belegt 3, gestützt 2, dünn 1, offen 0 von 3), darunter die Legende. Hergeleitetes hat ein eigenes Zeichen, siehe .skala__zeichen.
    Die Legende heißt skala__legende, weil № 04 die Klasse legende für die Legende seiner Diagramme belegt und per
    Skript füllt; .analysekopf__daten .legende bleibt als zweiter Name für № 06 und ältere Bauskripte. */
 .skala__wert{display:inline-flex;gap:3px;color:var(--a)}
