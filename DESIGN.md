@@ -101,7 +101,7 @@ in einfachen Wörtern statt Fachwörtern.
 
 | Frage      | englisch     | Feld im Entwurf  | Inhalt                                                            |
 |------------|--------------|------------------|-------------------------------------------------------------------|
-| wie sicher | how certain  | konfidenz        | Aussagen: belegt bis offen (Stufe), hergeleitet (eigene Art)      |
+| wie sicher | how certain  | konfidenz        | Aussagen: belegt bis offen (Stufe)                                |
 | maßstab    | yardstick    | methode          | woran gemessen wird; der Wert ist eine Anzahl                     |
 | quellen    | sources      | daten            | worauf sich der Text stützt, nach Art; der Wert ist eine Anzahl   |
 | stand      | status       | stand, nachtrag  | Kalenderblätter in zeitlicher Folge                               |
@@ -122,12 +122,11 @@ Regeln (Klassen in `styles.css`, Abschnitt „Kopf als Prüfzettel“):
   Infantino“ statt „Mehrheit“, „Vergleich mit Mafia und IOC“ statt „Vergleich“). Prüfstein: Versteht die Zeile, wer
   den Artikel nicht kennt? Verständlichkeit geht vor Kopfhöhe
 - wie sicher: vier Stufen auf drei Quadraten (`span.skala__wert`): belegt 3, gestützt 2, dünn 1, offen 0 (englisch
-  documented, supported, thin, open). Sie sagen, wie gut die Quellen eine Tatsache tragen. Was der Autor aus den
-  Fakten ableitet (Wertung, Schätzung, Schluss, Vergleich), ist keine Stufe darunter, sondern eine andere Art von
-  Aussage: hergeleitet (englisch inferred), mit eigenem Zeichen, einer Raute (`span.skala__zeichen`). Darunter die
-  Legende (`p.skala__legende`). Sie nennt immer alle vier Stufen und die Raute, auch wenn der Artikel nicht alle
-  braucht (seit 30.12.2026). Quadrate bedeuten im Kopf nur das. Die früheren Namen: hoch = belegt, mittel =
-  gestützt, Lesart und Deutung (bis 26.12.2026 als ein Quadrat von dreien) = hergeleitet
+  documented, supported, thin, open). Sie sagen, wie gut die Quellen eine Tatsache tragen. Was der Autor selbst aus
+  den Fakten ableitet (Wertung, Schätzung, Schluss, Vergleich), bekommt im Kopf keine Zeile (seit 01.01.2027; davor
+  stand es als „hergeleitet“ mit einer Raute). Darunter die Legende (`p.skala__legende`). Sie nennt immer alle vier
+  Stufen, auch wenn der Artikel nicht alle braucht (seit 30.12.2026). Quadrate bedeuten im Kopf nur das. Die
+  früheren Namen: hoch = belegt, mittel = gestützt
 - maßstab und quellen: der Wert ist eine Anzahl. Gezählt wird, was die Seite selbst nennt; was sie nicht hergibt,
   bleibt aus dem Kopf und steht unter „methodik und quellen“
 - stand: Kalenderblätter in zeitlicher Folge (`ol.blaetter`), gefüllt (`li.an`) heißt vergangen, offen heißt kommt
